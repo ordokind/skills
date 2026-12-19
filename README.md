@@ -16,4 +16,4 @@ npx skills add ordokind/skills --skill skill-size-audit
 
 See the [skill instructions](skills/skill-size-audit/SKILL.md) and [MIT license](skills/skill-size-audit/LICENSE).
 
-The current release is `skill-size-audit/v2.0.0`. Each skill records its own semantic version and copyright in `SKILL.md` and carries a `LICENSE`.
+The current release is `skill-size-audit/v2.0.1`. Each skill records its own semantic version and copyright in `SKILL.md` and carries a `LICENSE`.

@@ -3,8 +3,8 @@ name: skill-size-audit
 description: Audit the size of local Agent Skills before installing, syncing, or publishing them. Find oversized skills, CSV-heavy assets, largest files, and duplicate skill folder names. 中文关键词 技能体积检查、CSV 大文件、技能目录重名。
 license: MIT
 metadata:
-  version: "2.0.0"
-  copyright: "Copyright (c) 2026 OrdoKind contributors"
+  version: "2.0.1"
+  copyright: "Copyright (c) 2026 深圳市智序信息技术有限公司 / Shenzhen OrdoKind Information Technology Co., Ltd."
 ---
 
 # Audit skill size
