@@ -1,0 +1,4 @@
+interface:
+  display_name: "Tencent Exmail DNS"
+  short_description: "Configure Tencent Exmail DNS and check Gmail results"
+  default_prompt: "Use $tencent-exmail-dns to check my domain and explain which Tencent Exmail DNS records need attention."

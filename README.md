@@ -17,3 +17,15 @@ npx skills add ordokind/skills --skill skill-size-audit
 Current release is `skill-size-audit/v3.0.0`. See the [skill instructions](skills/skill-size-audit/SKILL.md) and [MIT license](skills/skill-size-audit/LICENSE). The [older npm CLI](https://github.com/ordokind/cli) remains available separately.
 
 The scan reports logical bytes and blocks allocated to each path. Hard-linked files can be counted more than once. A script-name hint is only a prompt to establish a baseline. For a private, human-operated terminal inspection, the auditor accepts `--show-paths`. Keep that output out of agent inputs and shared reports.
+
+## Tencent Exmail DNS · 腾讯企业邮箱配置与验收
+
+Map DNS fields, check mail authentication records and interpret a Gmail delivery test. Includes a Chinese walkthrough for Xinnet and WeCom.
+
+按新网面板填写腾讯企业邮箱解析，定位 SPF 重复、DKIM 选择器与域名对齐问题，区分 DNS 生效和邮件实际验收。
+
+```bash
+npx skills add ordokind/skills --skill tencent-exmail-dns
+```
+
+[tencent-exmail-dns/v1.0.0](skills/tencent-exmail-dns/SKILL.md) · [中文指南](skills/tencent-exmail-dns/references/xinnet-zh.md) · [MIT](skills/tencent-exmail-dns/LICENSE)
