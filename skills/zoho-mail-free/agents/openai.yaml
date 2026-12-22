@@ -1,0 +1,4 @@
+interface:
+  display_name: "Zoho Mail Free"
+  short_description: "Set up Zoho Mail Free for a registered domain"
+  default_prompt: "Use $zoho-mail-free to check my registered domain and set up free business mail with tested aliases."

@@ -29,3 +29,15 @@ npx skills add ordokind/skills --skill tencent-exmail-dns
 ```
 
 [tencent-exmail-dns/v1.0.0](skills/tencent-exmail-dns/SKILL.md) · [中文指南](skills/tencent-exmail-dns/references/xinnet-zh.md) · [MIT](skills/tencent-exmail-dns/LICENSE)
+
+## Zoho Mail Free · 自有域名免费企业邮箱
+
+Start with a registered domain and DNS access. Check free hosting availability, configure mail delivery and verify each alias by replying to an external inbox.
+
+请先注册域名并取得 DNS 管理权限。核对免费版资格，逐项配置解析，并实测主邮箱与别名的双向收发。
+
+```bash
+npx skills add ordokind/skills --skill zoho-mail-free
+```
+
+[zoho-mail-free/v1.0.0](skills/zoho-mail-free/SKILL.md) · [中文指南](skills/zoho-mail-free/references/setup-zh.md) · [MIT](skills/zoho-mail-free/LICENSE)
