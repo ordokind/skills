@@ -4,8 +4,8 @@
 
 > **前提**：请先自行注册好域名并确认拥有权威 DNS（如 Cloudflare）管理权限，再运行本技能配置。
 
-- 权威执行指令：[SKILL.md](SKILL.md)
-- 详细中文实操、150 名额方案表、避坑与脱敏台账：[references/setup-zh.md](references/setup-zh.md)
+- 权威执行指令：[SKILL.md](https://github.com/ordokind/skills/blob/main/skills/zoho-mail-free/SKILL.md) (`SKILL.md`)
+- 详细中文实操、150 名额方案表、避坑与脱敏台账：[在线阅读](https://github.com/ordokind/skills/blob/main/skills/zoho-mail-free/references/setup-zh.md) (`references/setup-zh.md`)
 
 ## 与相关技能的分工
 

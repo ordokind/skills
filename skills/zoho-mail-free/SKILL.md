@@ -1,13 +1,6 @@
 ---
 name: zoho-mail-free
-description: >
-  Plan, set up, and audit Zoho Mail Free for an already registered custom domain
-  to maximize up to 150 free email addresses (5 users × 30 addresses each:
-  1 primary + 29 aliases). Focuses on overseas platforms, mandatory domain
-  pre-registration, Forever Free eligibility checks, admin-console alias
-  isolation, DNS verification, private alias-to-primary mapping, and
-  bidirectional delivery testing.
-  中文关键词：Zoho 免费企业邮箱、自有域名、150个免费邮箱、5用户30别名、海外平台邮箱、Cloudflare 解析、别名收发测试、邮箱规划。
+description: "Plan, set up, and audit Zoho Mail Free for an already registered custom domain to maximize up to 150 free email addresses (5 users × 30 addresses each: 1 primary + 29 aliases). Focuses on overseas platforms, mandatory domain pre-registration, Forever Free eligibility checks, admin-console alias isolation, DNS verification, private alias-to-primary mapping, and bidirectional delivery testing. 中文关键词：Zoho 免费企业邮箱、自有域名、150个免费邮箱、5用户30别名、海外平台邮箱、Cloudflare 解析、别名收发测试、邮箱规划。"
 triggers:
   - zoho-mail-free
   - zoho mail free
@@ -28,7 +21,7 @@ scope: project
 stage: implementation
 license: MIT
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   author: ordokind
   language: en
   copyright: "Copyright (c) 2026 深圳市智序信息技术有限公司 / Shenzhen OrdoKind Information Technology Co., Ltd."
@@ -38,7 +31,7 @@ metadata:
 
 **Register the domain first.** Confirm the user already owns/controls the custom domain (for example, `example.com`) and can edit its authoritative DNS zone (such as Cloudflare DNS) **before** starting setup. If either prerequisite is missing, explain what is missing and stop. Never register a domain or change nameservers without explicit authorization. Also verify domain auto-renew and payment method validity.
 
-Reply in the user's preferred language. For Chinese walkthroughs, worked 150-address allocation tables, pitfalls, and the redacted mapping template, see [setup-zh.md](references/setup-zh.md).
+Reply in the user's preferred language. For Chinese walkthroughs, worked 150-address allocation tables, pitfalls, and the redacted mapping template, see [中文实操指南](https://github.com/ordokind/skills/blob/main/skills/zoho-mail-free/references/setup-zh.md) (`references/setup-zh.md`).
 
 ## 1. Check Forever Free Eligibility & Live Quotas First
 

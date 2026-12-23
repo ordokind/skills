@@ -1,12 +1,6 @@
 ---
 name: operate-chrome
-description: >
-  Let an Agent operate a headed, full-featured local Chrome window. List
-  profiles with signed-in emails, wait for the user to choose or create one,
-  then drive that profile through a persistent single-socket Chrome 144+
-  remote-debugging bridge. Ask a human only when a blocked step needs
-  intervention. Formerly named chrome-profile-lookup.
-  中文关键词：操作本机 Chrome、全功能浏览器、非无头、必要时人工介入、Chrome 个人资料、输出邮箱、专用 Agent Profile、远程调试、持久连接。
+description: "Let an Agent operate a headed, full-featured local Chrome window. List profiles with signed-in emails, wait for the user to choose or create one, then drive that profile through a persistent single-socket Chrome 144+ remote-debugging bridge. Ask a human only when a blocked step needs intervention. Formerly named chrome-profile-lookup. 中文关键词：操作本机 Chrome、全功能浏览器、非无头、必要时人工介入、Chrome 个人资料、输出邮箱、专用 Agent Profile、远程调试、持久连接。"
 triggers:
   - operate-chrome
   - operate chrome
@@ -39,7 +33,7 @@ compatibility: Linux desktop with Google Chrome 144+, local shell access and Pyt
 metadata:
   copyright: "Copyright (c) 2026 深圳市智序信息技术有限公司 / Shenzhen OrdoKind Information Technology Co., Ltd."
   author: ordokind
-  version: "1.5.1"
+  version: "1.5.2"
   language: en
 ---
 
@@ -47,7 +41,7 @@ metadata:
 
 This skill lets the Agent fully operate a headed, full-featured local Chrome window. Do not use headless Chrome. The Agent does the browsing work. Ask the human only when a step cannot be completed by the Agent, such as profile choice, PIN, Passkey, CAPTCHA, a host-blocked page, or the single Chrome remote-debugging Allow prompt.
 
-Profile lookup is a prerequisite, not the main job. Also match requests for the former name `chrome-profile-lookup`. See the [中文指南](README.zh-CN.md).
+Profile lookup is a prerequisite, not the main job. Also match requests for the former name `chrome-profile-lookup`. See the [中文指南](https://github.com/ordokind/skills/blob/main/skills/operate-chrome/README.zh-CN.md) (`README.zh-CN.md`).
 
 ## When to use
 
@@ -139,5 +133,5 @@ Keep account details, debugger URLs, page content and screenshots local to the a
 
 ## References
 
-- [chrome-profiles.md](references/chrome-profiles.md)
-- [operate-chrome.md](references/operate-chrome.md)
+- [Chrome profile selection](https://github.com/ordokind/skills/blob/main/skills/operate-chrome/references/chrome-profiles.md) (`references/chrome-profiles.md`)
+- [Bridge commands and troubleshooting](https://github.com/ordokind/skills/blob/main/skills/operate-chrome/references/operate-chrome.md) (`references/operate-chrome.md`)

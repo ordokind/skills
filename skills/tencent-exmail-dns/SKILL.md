@@ -3,13 +3,13 @@ name: tencent-exmail-dns
 description: Configure or troubleshoot Tencent Exmail and WeCom Mail on a custom domain. Map Xinnet DNS fields, verify MX, SPF, DKIM and DMARC, and interpret Gmail authentication results. 中文关键词 腾讯企业邮箱、企业微信邮箱、新网域名解析、邮件退信、发信认证。
 license: MIT
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   copyright: "Copyright (c) 2026 深圳市智序信息技术有限公司 / Shenzhen OrdoKind Information Technology Co., Ltd."
 ---
 
 # Tencent Exmail DNS · 腾讯企业邮箱配置与验收
 
-Reply in the user's language. For Chinese field names and worked examples, see [新网填写与 Gmail 验收](references/xinnet-zh.md). This independent guide covers Tencent Exmail and WeCom business mail. For Tencent Cloud SES or another mail provider, use that service's own records.
+Reply in the user's language. For Chinese field names and worked examples, see [新网填写与 Gmail 验收](https://github.com/ordokind/skills/blob/main/skills/tencent-exmail-dns/references/xinnet-zh.md) (`references/xinnet-zh.md`). This independent guide covers Tencent Exmail and WeCom business mail. For Tencent Cloud SES or another mail provider, use that service's own records.
 
 ## Identify the change
 

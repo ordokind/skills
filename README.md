@@ -28,7 +28,7 @@ Map DNS fields, check mail authentication records and interpret a Gmail delivery
 npx skills add ordokind/skills --skill tencent-exmail-dns
 ```
 
-[tencent-exmail-dns/v1.0.0](skills/tencent-exmail-dns/SKILL.md) · [中文指南](skills/tencent-exmail-dns/references/xinnet-zh.md) · [MIT](skills/tencent-exmail-dns/LICENSE)
+[tencent-exmail-dns/v1.0.1](skills/tencent-exmail-dns/SKILL.md) · [中文指南](skills/tencent-exmail-dns/references/xinnet-zh.md) · [MIT](skills/tencent-exmail-dns/LICENSE)
 
 ## Tencent Exmail Free · 腾讯企业邮箱免费版规划与注册
 
@@ -52,7 +52,7 @@ Register your domain first and confirm DNS control. Maximize Zoho Forever Free w
 npx skills add ordokind/skills --skill zoho-mail-free
 ```
 
-[zoho-mail-free/v1.1.0](skills/zoho-mail-free/SKILL.md) · [中文指南](skills/zoho-mail-free/references/setup-zh.md) · [中文说明](skills/zoho-mail-free/README.zh-CN.md) · [MIT](skills/zoho-mail-free/LICENSE)
+[zoho-mail-free/v1.1.1](skills/zoho-mail-free/SKILL.md) · [中文指南](skills/zoho-mail-free/references/setup-zh.md) · [中文说明](skills/zoho-mail-free/README.zh-CN.md) · [MIT](skills/zoho-mail-free/LICENSE)
 
 ## Operate Chrome · 操作有界面的 Chrome
 
@@ -64,4 +64,4 @@ Drive a visible Chrome window on Linux with Python 3.10+ and Chrome 144+. Choose
 npx skills add ordokind/skills --skill operate-chrome
 ```
 
-[operate-chrome/v1.5.1](skills/operate-chrome/SKILL.md) · [中文指南](skills/operate-chrome/README.zh-CN.md) · [MIT](skills/operate-chrome/LICENSE)
+[operate-chrome/v1.5.2](skills/operate-chrome/SKILL.md) · [中文指南](skills/operate-chrome/README.zh-CN.md) · [MIT](skills/operate-chrome/LICENSE)

@@ -4,7 +4,7 @@
 
 如果「邮件服务器」里填了 SPF 文本，新网又要求输入「MX 优先级」，先将记录类型切到 **TXT**。给 `user@example.com` 配置根域时，主机记录填 `@`。填 `mail` 会配置到 `mail.example.com`。线路选默认，TTL 可沿用面板默认值，例如 10 分钟。TXT 不填优先级。
 
-按 [记录表](../SKILL.md#prepare-the-smallest-change) 逐条核对。已有两条正确 MX 时保留。只有腾讯发信且根域没有 SPF 时才直接新增表中的 SPF。发现多个 `v=spf1` 时，先盘点所有发件系统，再合并。保留其他 TXT 验证记录。
+按 [记录表](https://github.com/ordokind/skills/blob/main/skills/tencent-exmail-dns/SKILL.md#prepare-the-smallest-change) (`../SKILL.md`) 逐条核对。已有两条正确 MX 时保留。只有腾讯发信且根域没有 SPF 时才直接新增表中的 SPF。发现多个 `v=spf1` 时，先盘点所有发件系统，再合并。保留其他 TXT 验证记录。
 
 ## 从后台或邮件头找 DKIM
 
