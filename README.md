@@ -30,6 +30,18 @@ npx skills add ordokind/skills --skill tencent-exmail-dns
 
 [tencent-exmail-dns/v1.0.0](skills/tencent-exmail-dns/SKILL.md) · [中文指南](skills/tencent-exmail-dns/references/xinnet-zh.md) · [MIT](skills/tencent-exmail-dns/LICENSE)
 
+## Tencent Exmail Free · 腾讯企业邮箱免费版规划与注册
+
+Plan and register Tencent WeCom Mail Free to maximize all 3 free Public Mailboxes and 15 free alias slots (18 total public addresses), with Use Member isolation, console pitfalls, and a redacted alias-to-primary ledger.
+
+规划并注册腾讯企业微信邮箱免费版，用满 3 个公共邮箱与 15 个免费别名（共 18 个免费公共地址），覆盖方案选型、后台避坑、客户端专用密码规划与脱敏别名台账。
+
+```bash
+npx skills add ordokind/skills --skill tencent-exmail-free
+```
+
+[tencent-exmail-free/v1.0.0](skills/tencent-exmail-free/SKILL.md) · [中文指南](skills/tencent-exmail-free/references/planning-and-setup-zh.md) · [中文说明](skills/tencent-exmail-free/README.zh-CN.md) · [MIT](skills/tencent-exmail-free/LICENSE)
+
 ## Zoho Mail Free · 自有域名免费企业邮箱
 
 Start with a registered domain and DNS access. Check free hosting availability, configure mail delivery and verify each alias by replying to an external inbox.

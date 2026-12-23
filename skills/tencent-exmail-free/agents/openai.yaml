@@ -1,0 +1,4 @@
+interface:
+  display_name: "Tencent Exmail Free"
+  short_description: "Plan and register free WeCom Exmail (3 public mailboxes + 15 aliases = 18 addresses)"
+  default_prompt: "Use $tencent-exmail-free to plan and configure free Tencent WeCom Exmail using up to all 3 public mailboxes and 15 alias slots."
