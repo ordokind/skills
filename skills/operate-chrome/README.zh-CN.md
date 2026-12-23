@@ -1,21 +1,20 @@
 # operate-chrome
 
-让 Agent 操作有界面的全功能本机 Chrome。先查询已有个人资料（含显示名、Google 账户名与登录邮箱，方便当场选择）；用户选定或确认新建后，通过单连接持久 CDP 桥完成浏览操作。人工仅在必要时介入。旧名为 `chrome-profile-lookup`。
+让 Agent 操作有界面的全功能本机 Chrome。可为一个项目指定本机专用资料。确认资料归属后，通过单连接持久 CDP 桥完成浏览操作。人工仅在必要时介入。旧名为 `chrome-profile-lookup`。
 
 ## 用法
 
-需要 Linux 桌面、Chrome 144+ 和 Python 3.10+。进入安装后的技能目录，先执行第一行，选定后再把 `<Profile N>` 换成实际目录名。按需在 `chrome://inspect/#remote-debugging` 开启远程调试。
+需要 Linux 桌面、Chrome 144+ 和 Python 3.10+。进入安装后的技能目录，已绑定的项目先做下方的本机检查。首次使用执行列表查询，选定后再把 `<Profile N>` 换成实际目录名。按需在 `chrome://inspect/#remote-debugging` 开启远程调试。
 
 ```bash
-python3 scripts/list_chrome_profiles.py --json
-python3 scripts/list_chrome_profiles.py --json --directory "Profile 1"
+python3 scripts/list_chrome_profiles.py --json --fields directory,name,path,exists
 python3 scripts/chrome_agent_session.py --json status
 python3 scripts/chrome_agent_session.py --json attach-plan --directory "<Profile N>"
 python3 scripts/chrome_cdp_bridge.py --json start --directory "<Profile N>" --wait-allow 180
-python3 scripts/chrome_cdp_bridge.py --json targets --directory "<Profile N>"
+python3 scripts/chrome_cdp_bridge.py --json targets --directory "<Profile N>" --url-contains "<任务网址>"
 ```
 
-- 列表包含目录名、显示名、`gaia_name`、邮箱、路径和状态，不输出 Cookie 或密码。邮箱只用于当场选择，不写入 Git 或交接。
+- 上面的列表只显示目录、显示名、路径和存在状态。需要区分同名资料且用户要求时再查邮箱。邮箱只用于当场选择，不写入 Git 或交接。
 - `chrome_cdp_bridge.py` 仅使用 Python 3 标准库，针对 Chrome 144+ 每次 WebSocket 握手都会弹「Allow remote debugging?」的问题：
   - 单例守护：已有 `waiting_allow` / `connected` 桥时绝不重复建连。
   - 耐心等待：默认 `--wait-allow 180` 秒等待你点击一次 **Allow**，不会像短超时工具那样频繁超时重连导致连续弹窗。
@@ -23,10 +22,23 @@ python3 scripts/chrome_cdp_bridge.py --json targets --directory "<Profile N>"
 - `status` 只读检查进程、桥状态和 `/proc/net/tcp{,6}` 监听状态，**不会触发 Chrome 允许弹窗**。
 - `open` 在目标资料目录不存在时默认拒绝创建，须用户确认后显式加 `--allow-create`。
 
+## 记住本机的项目资料
+
+1. 换电脑先提示用户选择专用资料，或通过 Chrome 头像菜单添加新资料。即使编号相同也要重新确认。其他项目可自行选择，不继承当前项目的授权。
+2. 用户要求改名时，在选定窗口进入「设置 → 您与 Google → 自定义个人资料」，把名称改为如 `Demo · Agent`。点击标题使输入框失焦，再查看列表并核对 `chrome://version/` 的完整 Profile Path。只改显示名，保留原目录和 Google 账号。
+3. 仅在用户要求长期使用时执行第一条命令，把核对过的输出保存到本机私有、不进 Git、不同步的文件。项目名从当前项目独立确定。后续先执行第二条。工具只读本地元数据，不会修改 Chrome。自定义数据根目录需为各命令统一传入 `--user-data-dir`。
+
+```bash
+python3 scripts/profile_binding.py --project demo --prepare "<版本页完整路径>"
+python3 scripts/profile_binding.py --project demo --check "<本机绑定文件>"
+```
+
+检查项目、完整路径、目录编号、显示名及文件系统设备号和 inode。退出码 2 表示需重新确认。挂载变化也可能触发复核。通过时可复用原选择，仍须核对版本页和目标标签的 `browserContextId`，再操作页面。详细存储示例见 `references/chrome-profiles.md`。
+
 ## 约定
 
 - 主功能是操作全功能 Chrome；资料查询只是前置步骤。
-- 先查询，再由用户选择。
+- 复用已授权的单一持久连接。缺少有效选择时先查询，再由用户选择。
 - 不把某一个 `Profile X` 写成固定默认值。
 - 使用有界面的全功能 Chrome，不用无头浏览器。
 - 人工只在选资料、PIN、Passkey、验证码、宿主拦截页或远程调试 Allow 提示时介入。

@@ -1,6 +1,6 @@
 # Chrome profiles on Linux
 
-This note supports `operate-chrome`. Listing output includes the signed-in email so the user can choose a profile before the Agent operates headed Chrome.
+This note supports `operate-chrome`. Use a dedicated profile when a project needs its own browser sessions.
 
 ## What a profile is
 
@@ -42,9 +42,27 @@ In the Chrome window, open `chrome://version` and read **Profile Path**. The las
 
 ## Choosing a profile for the Agent
 
-1. List profiles, including emails.
-2. The user chooses an existing profile or asks to create a new one.
-3. The Agent operates the headed full Chrome window for that profile.
-4. If the profile is already signed in, continue. Ask the human only when a login or host-blocked step cannot be completed by the Agent.
+List available profiles with `python3 scripts/list_chrome_profiles.py --json --fields directory,name,path,exists`. For a new computer, ask the user to choose an existing dedicated profile or create one with the avatar menu → Add. A matching profile number, name or `last_used` never grants permission. Keep other projects independent.
 
-Do not treat `last_used` as consent. Do not keep a permanent default profile unless the user states one for that task. Do not copy listed emails into Git or handoff notes.
+## Give a profile a project name
+
+When requested, open Settings → You and Google → Customize profile in the chosen window. Edit **Name**, for example `Demo · Agent`. Click the heading to commit, then recheck the listing and the full Profile Path at `chrome://version/`. If a direct settings link shows a blank pane, use the visible menu. Never rename the directory, edit Chrome files or change the Google account. Refresh a standing record only after verifying the new label and unchanged path.
+
+## Optional local record
+
+For an explicit standing choice, use a private, unsynced file for each project and machine. Run from the installed skill directory. Set the project ID independently of the file. Use the exact **Profile Path** from the selected window. The first command prints the proposed record. Review it before saving to a fresh file.
+
+```bash
+PROJECT=demo
+RECORD="$HOME/.local/state/operate-chrome/$PROJECT.json"
+PROFILE="<exact Profile Path>"
+python3 scripts/profile_binding.py --project "$PROJECT" --prepare "$PROFILE"
+(umask 077 && mkdir -p "$(dirname "$RECORD")" && set -C && python3 scripts/profile_binding.py --project "$PROJECT" --prepare "$PROFILE" > "$RECORD")
+python3 scripts/profile_binding.py --project "$PROJECT" --check "$RECORD"
+```
+
+Both modes read local metadata only. For a different Chrome root, supply the same explicit `--user-data-dir` on all commands. Do not source a record as shell code. Keep paths and labels out of Git. The no-clobber example protects existing records. Review changes before replacing a stale record.
+
+Exit 2 means the choice is unverified. On a new machine, missing record, project mismatch, moved or recreated folder, or changed label, pause and ask the user to select or create a profile. The device and inode pair can change on remount or match on another machine. It is only a local change detector. A copied record is never authority.
+
+After a match, compare the complete live Profile Path again and match the task tab's `browserContextId` to that verified version tab before reading page content. Pause if ownership is unclear. For PIN, Passkey, CAPTCHA or authorization, let the user take over in that window.

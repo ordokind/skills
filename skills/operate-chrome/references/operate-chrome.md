@@ -20,7 +20,7 @@ Chrome 144+ (`chrome://inspect/#remote-debugging`) requires human approval on **
 Use `chrome_cdp_bridge.py` so the user clicks **Allow** only once:
 
 ```bash
-# 1. Start the singleton bridge daemon (waits up to 180s for Allow, keeps WS alive with 20s pings)
+# 1. Reuse an existing bridge. If none exists, start the singleton bridge daemon (waits up to 180s for Allow, keeps WS alive with 20s pings)
 python3 scripts/chrome_cdp_bridge.py --json start --directory "<Profile N>" --wait-allow 180
 
 # 2. If state == "waiting_allow", pause and ask the user to click Allow ONCE.
@@ -30,7 +30,7 @@ python3 scripts/chrome_cdp_bridge.py --json start --directory "<Profile N>" --wa
 python3 scripts/chrome_cdp_bridge.py --json status --directory "<Profile N>"
 
 # 4. Operate the chosen profile's tabs over the single approved WebSocket
-python3 scripts/chrome_cdp_bridge.py --json targets --directory "<Profile N>"
+python3 scripts/chrome_cdp_bridge.py --json targets --directory "<Profile N>" --url-contains "<specific URL>"
 python3 scripts/chrome_cdp_bridge.py --json snapshot --directory "<Profile N>" --target "<targetId>"
 python3 scripts/chrome_cdp_bridge.py --json click --directory "<Profile N>" --target "<targetId>" --text "Search"
 python3 scripts/chrome_cdp_bridge.py --json fill --directory "<Profile N>" --target "<targetId>" --selector "input" --text "value"
@@ -49,7 +49,7 @@ When multiple Chrome profiles are open simultaneously, every profile's tabs shar
 python3 scripts/chrome_agent_session.py --json open --directory "<Profile N>" --url "<url>"
 ```
 
-- Open `chrome://version` inside the chosen profile when confirming identity, and verify **Profile Path** ends with `/<Profile N>`.
+- Open `chrome://version` inside the chosen profile when confirming identity, and compare the complete **Profile Path** with the selected path. Match the task tab to the same `browserContextId`.
 - Operate only the chosen profile's tabs and leave other profiles' tabs untouched.
 
 ## Creating a new profile directory
