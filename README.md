@@ -40,7 +40,7 @@ Plan and register Tencent WeCom Mail Free to maximize all 3 free Public Mailboxe
 npx skills add ordokind/skills --skill tencent-exmail-free
 ```
 
-[tencent-exmail-free/v1.0.0](skills/tencent-exmail-free/SKILL.md) · [中文指南](skills/tencent-exmail-free/references/planning-and-setup-zh.md) · [中文说明](skills/tencent-exmail-free/README.zh-CN.md) · [MIT](skills/tencent-exmail-free/LICENSE)
+[tencent-exmail-free/v1.0.1](skills/tencent-exmail-free/SKILL.md) · [中文指南](skills/tencent-exmail-free/references/planning-and-setup-zh.md) · [中文说明](skills/tencent-exmail-free/README.zh-CN.md) · [MIT](skills/tencent-exmail-free/LICENSE)
 
 ## Zoho Mail Free · 自有域名免费企业邮箱（最高 150 个地址）
 

@@ -1,13 +1,6 @@
 ---
 name: tencent-exmail-free
-description: >
-  Plan, register, and configure free Tencent Exmail (WeCom Mail Free) on a
-  custom domain to maximize all 3 free Public Mailboxes and 15 free alias slots
-  (18 total free public addresses). Covers prerequisites, quota allocation plans,
-  Use Member isolation, console setup pitfalls, IMAP/SMTP client passwords,
-  private alias-to-primary mapping, and optional dual-domain pairing with Zoho
-  Mail Free.
-  中文关键词：腾讯企业邮箱、企业微信邮箱、免费版邮箱规划、公共邮箱、15个免费别名、18个免费地址、邮箱别名、业务邮箱、客户端专用密码、邮箱注册。
+description: Plan, register, and configure free Tencent Exmail (WeCom Mail Free) on a custom domain to maximize all 3 free Public Mailboxes and 15 free alias slots (18 total free public addresses). Covers prerequisites, quota allocation plans, Use Member isolation, console setup pitfalls, IMAP/SMTP client passwords, private alias-to-primary mapping, and optional dual-domain pairing with Zoho Mail Free. 中文关键词：腾讯企业邮箱、企业微信邮箱、免费版邮箱规划、公共邮箱、15个免费别名、18个免费地址、邮箱别名、业务邮箱、客户端专用密码、邮箱注册。
 triggers:
   - tencent-exmail-free
   - wecom-mail-free
@@ -32,7 +25,7 @@ scope: project
 stage: implementation
 license: MIT
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   author: ordokind
   language: en
   copyright: "Copyright (c) 2026 深圳市智序信息技术有限公司 / Shenzhen OrdoKind Information Technology Co., Ltd."
@@ -42,7 +35,7 @@ metadata:
 
 Use this skill to plan, register, and configure **WeCom Mail Free (企业微信邮箱免费版 / 腾讯企业邮箱基础版)** on an already registered custom domain, using up to all **3 free Public Mailboxes + 15 free alias slots (= 18 total free public addresses)**.
 
-For detailed Chinese UI paths, worked allocation tables (`example.cn` / `example.com`), pitfalls, and the redacted mapping template, see [planning-and-setup-zh.md](references/planning-and-setup-zh.md).
+For detailed Chinese UI paths, worked allocation tables (`example.cn` / `example.com`), pitfalls, and the redacted mapping template, see [中文实操指南](https://github.com/ordokind/skills/blob/main/skills/tencent-exmail-free/references/planning-and-setup-zh.md). For offline use, open `references/planning-and-setup-zh.md` in the installed skill directory.
 
 ## Scope & Companion Skills
 

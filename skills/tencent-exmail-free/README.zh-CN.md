@@ -2,8 +2,8 @@
 
 用满腾讯企业微信邮箱免费版（基础版）的 **3 个公共邮箱 + 15 个免费别名 = 18 个免费公共地址**。
 
-- 权威执行指令：[SKILL.md](SKILL.md)
-- 详细中文实操、方案对比与避坑指南：[references/planning-and-setup-zh.md](references/planning-and-setup-zh.md)
+- 权威执行指令：[SKILL.md](https://github.com/ordokind/skills/blob/main/skills/tencent-exmail-free/SKILL.md)
+- 详细中文实操、方案对比与避坑指南：[在线阅读](https://github.com/ordokind/skills/blob/main/skills/tencent-exmail-free/references/planning-and-setup-zh.md)。离线使用时，打开技能目录中的 `references/planning-and-setup-zh.md`。
 
 ## 与相关技能的分工
 
