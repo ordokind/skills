@@ -65,3 +65,15 @@ npx skills add ordokind/skills --skill operate-chrome
 ```
 
 [operate-chrome/v1.5.2](skills/operate-chrome/SKILL.md) · [中文指南](skills/operate-chrome/README.zh-CN.md) · [MIT](skills/operate-chrome/LICENSE)
+
+## Operate Android · 操作安卓手机
+
+Use ADB on Linux to inspect and operate an authorized phone. Recheck the screen before tapping and verify the result afterwards. Python 3.10+ and Android Platform Tools are required. Optional scrcpy supports mirroring and recording. Automated UTF-8 paste requires scrcpy 3.3.4.
+
+先检查 USB 连接与授权，再按界面元素操作手机。页面变化后，旧的点击引用会失效。支持中文粘贴、投屏和录制。
+
+```bash
+npx skills add ordokind/skills --skill operate-android
+```
+
+[operate-android/v1.0.0](skills/operate-android/SKILL.md) · [中文指南](skills/operate-android/README.zh-CN.md) · [MIT](skills/operate-android/LICENSE)
