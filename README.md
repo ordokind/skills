@@ -41,3 +41,15 @@ npx skills add ordokind/skills --skill zoho-mail-free
 ```
 
 [zoho-mail-free/v1.0.0](skills/zoho-mail-free/SKILL.md) · [中文指南](skills/zoho-mail-free/references/setup-zh.md) · [MIT](skills/zoho-mail-free/LICENSE)
+
+## Operate Chrome · 操作有界面的 Chrome
+
+Drive a visible Chrome window on Linux with Python 3.10+ and Chrome 144+. Choose a profile, approve remote debugging once per connection and reuse the same bridge across steps.
+
+先按显示名和邮箱选定资料，再由 AI 操作有界面的 Chrome。遇到 PIN、Passkey、验证码、宿主拦截或 Chrome 授权提示时，由你接手。
+
+```bash
+npx skills add ordokind/skills --skill operate-chrome
+```
+
+[operate-chrome/v1.5.1](skills/operate-chrome/SKILL.md) · [中文指南](skills/operate-chrome/README.zh-CN.md) · [MIT](skills/operate-chrome/LICENSE)
