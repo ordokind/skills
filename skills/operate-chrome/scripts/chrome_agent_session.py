@@ -13,16 +13,12 @@ import sys
 from pathlib import Path
 from typing import Any
 
+import chrome_platform as desktop
 
-DEFAULT_USER_DATA_DIR = Path.home() / ".config" / "google-chrome"
-PREFERRED_BRIDGE_CACHE_DIR = Path.home() / ".cache" / "operate-chrome"
+DEFAULT_USER_DATA_DIR = desktop.ROOTS[0]
+PREFERRED_BRIDGE_CACHE_DIR = desktop.CACHE
 LEGACY_BRIDGE_CACHE_DIR = Path.home() / ".cache" / "chrome-profile-lookup"
-CHROME_BINARY_NAMES = (
-    "google-chrome",
-    "google-chrome-stable",
-    "chromium",
-    "chromium-browser",
-)
+CHROME_BINARY_NAMES = desktop.BINARIES
 AGENT_BROWSER_BINARY_NAMES = ("agent-browser",)
 PROFILE_DIR_RE = re.compile(r"^(?:Default|Profile [1-9]\d*)$")
 SESSION_ID_RE = re.compile(r"^[A-Za-z0-9_-]+$")
@@ -50,15 +46,21 @@ def _fallback_bin_dirs() -> list[Path]:
         candidates = [entry / "bin" for entry in nvm_node_dir.iterdir() if (entry / "bin").is_dir()]
         candidates.sort(key=_semver_key, reverse=True)
         dirs.extend(candidates)
-    dirs.append(Path("/usr/local/bin"))
+    dirs.extend((Path("/usr/local/bin"), Path("/opt/homebrew/bin")))
     return dirs
 
 
 def find_binary(names: tuple[str, ...]) -> str | None:
     for name in names:
+        if Path(name).is_absolute():
+            if Path(name).is_file():
+                return name
+            continue
         found = shutil.which(name)
         if found:
             return found
+    if desktop.WINDOWS:
+        return None
     for directory in _fallback_bin_dirs():
         for name in names:
             candidate = directory / name
@@ -67,17 +69,30 @@ def find_binary(names: tuple[str, ...]) -> str | None:
     return None
 
 
+def detect_chrome() -> str | None:
+    override = os.environ.get("OPERATE_CHROME_BIN")
+    if not override:
+        return find_binary(CHROME_BINARY_NAMES)
+    path = Path(override).expanduser()
+    if (not path.is_absolute() or not path.is_file() or not os.access(path, os.X_OK)
+            or (desktop.WINDOWS and path.suffix.lower() != ".exe")):
+        raise SystemExit("OPERATE_CHROME_BIN must be an absolute path to the Chrome executable.")
+    return str(path)
+
+
 def chrome_bin() -> str:
-    found = find_binary(CHROME_BINARY_NAMES)
+    found = detect_chrome()
     if found:
         return found
     raise SystemExit(
         "Chrome executable not found. Install Google Chrome, then retry. "
-        "Looked for google-chrome, google-chrome-stable, chromium, chromium-browser."
+        f"Checked: {CHROME_BINARY_NAMES}"
     )
 
 
 def chrome_main_pids() -> list[int]:
+    if not sys.platform.startswith("linux"):
+        return desktop.native_pids()
     pids: list[int] = []
     proc = Path("/proc")
     if not proc.is_dir():
@@ -108,8 +123,10 @@ def chrome_main_pids() -> list[int]:
     return sorted(pids)
 
 
-def is_loopback_port_listening(port: int) -> bool:
+def is_loopback_port_listening(port: int) -> bool | None:
     """Check /proc/net/tcp{,6} read-only without opening a socket to Chrome."""
+    if not sys.platform.startswith("linux"):
+        return desktop.native_listener(port)
     hex_port = f"{port:04X}"
     tcp_targets = {f"0100007F:{hex_port}", f"00000000:{hex_port}"}
     tcp6_targets = {
@@ -230,21 +247,12 @@ def emit(payload: dict[str, Any], as_json: bool) -> None:
         print(f"{key}: {value}")
 
 
-def _pid_alive(pid: Any) -> bool:
-    if not isinstance(pid, int) or pid <= 0:
-        return False
-    try:
-        os.kill(pid, 0)
-    except ProcessLookupError:
-        return False
-    except PermissionError:
-        return True
-    return True
+_pid_alive = desktop.pid_alive
 
 
 def bridge_cache_dirs() -> list[Path]:
     dirs = [PREFERRED_BRIDGE_CACHE_DIR]
-    if LEGACY_BRIDGE_CACHE_DIR != PREFERRED_BRIDGE_CACHE_DIR:
+    if not desktop.WINDOWS and LEGACY_BRIDGE_CACHE_DIR != PREFERRED_BRIDGE_CACHE_DIR:
         dirs.append(LEGACY_BRIDGE_CACHE_DIR)
     return dirs
 
@@ -287,7 +295,8 @@ def cmd_status(args: argparse.Namespace) -> int:
     ab_bin = find_binary(AGENT_BROWSER_BINARY_NAMES)
     pids = chrome_main_pids()
     payload = {
-        "chrome_bin": find_binary(CHROME_BINARY_NAMES),
+        "platform": sys.platform,
+        "chrome_bin": detect_chrome(),
         "user_data_dir": str(user_data_dir),
         "user_data_dir_exists": user_data_dir.is_dir(),
         "chrome_running": bool(pids),
@@ -350,7 +359,7 @@ def cmd_open(args: argparse.Namespace) -> int:
         command,
         stdout=subprocess.DEVNULL,
         stderr=subprocess.DEVNULL,
-        start_new_session=True,
+        **desktop.launch_options(),
         env=os.environ.copy(),
     )
     payload["started"] = True

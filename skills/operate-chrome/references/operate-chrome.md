@@ -11,7 +11,7 @@ python3 scripts/chrome_agent_session.py --json status
 python3 scripts/chrome_agent_session.py --json attach-plan --directory "<Profile N>"
 ```
 
-- `status` discovers `agent-browser` in `PATH`, `~/.local/bin`, `~/.nvm/versions/node/*/bin` (newest Node first), and `/usr/local/bin`, reports active `cdp_bridges`, reads `DevToolsActivePort`, and checks `/proc/net/tcp{,6}` read-only. It never opens a TCP/WebSocket connection to Chrome.
+- `status` discovers `agent-browser` in `PATH`, `~/.local/bin`, `~/.nvm/versions/node/*/bin` (newest Node first), and `/usr/local/bin`, reports active `cdp_bridges`, reads `DevToolsActivePort`, and checks Linux procfs or native Windows/macOS netstat read-only. It never opens a TCP/WebSocket connection to Chrome.
 
 ## Primary bridge: `chrome_cdp_bridge.py` (Chrome 144+)
 
@@ -37,7 +37,7 @@ python3 scripts/chrome_cdp_bridge.py --json fill --directory "<Profile N>" --tar
 python3 scripts/chrome_cdp_bridge.py --json screenshot --directory "<Profile N>" --target "<targetId>" --out "<private-output-path>"
 ```
 
-New runtime files live in `~/.cache/operate-chrome/` (directory `0700`, socket and state files `0600`). If a live session still has files in `~/.cache/chrome-profile-lookup/`, keep using that legacy directory. Do **not** call `stop` between steps.
+Linux and macOS use a private Unix socket (0600). Windows uses an authenticated named pipe. The Windows .sock file contains a temporary authentication key. Keep the entire cache private and never print or sync it. Keep the same bridge for successive steps. See the profile guide for cache locations.
 
 ## Multi-profile tab isolation
 

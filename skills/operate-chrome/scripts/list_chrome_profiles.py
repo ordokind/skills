@@ -9,13 +9,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
-
-DEFAULT_USER_DATA_DIRS = (
-    Path.home() / ".config" / "google-chrome",
-    Path.home() / ".config" / "google-chrome-beta",
-    Path.home() / ".config" / "google-chrome-unstable",
-    Path.home() / ".config" / "chromium",
-)
+from chrome_platform import ROOTS as DEFAULT_USER_DATA_DIRS
 
 SAFE_FIELDS = (
     "directory",
@@ -42,7 +36,7 @@ def discover_user_data_dirs(explicit: str | None) -> list[Path]:
             raise SystemExit(
                 f"user-data-dir not found: {path}. "
                 "Pass an existing Chrome user data directory, "
-                "for example --user-data-dir ~/.config/google-chrome"
+                "for example --user-data-dir '<Chrome data folder>'"
             )
         return [path]
     found = [path for path in DEFAULT_USER_DATA_DIRS if path.is_dir()]

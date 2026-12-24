@@ -1,4 +1,4 @@
-# Chrome profiles on Linux
+# Chrome profiles on Linux, Windows and macOS
 
 This note supports `operate-chrome`. Use a dedicated profile when a project needs its own browser sessions.
 
@@ -15,7 +15,13 @@ A login in one profile does not sign in the others.
 
 ## Directory names
 
-On Linux the default Google Chrome user data directory is `~/.config/google-chrome/`.
+| Desktop | Stable Chrome user data | Bridge cache |
+| --- | --- | --- |
+| Linux | `~/.config/google-chrome` | `~/.cache/operate-chrome` |
+| Windows | `%LOCALAPPDATA%\Google\Chrome\User Data` | `%LOCALAPPDATA%\operate-chrome` |
+| macOS | `~/Library/Application Support/Google/Chrome` | `~/Library/Caches/operate-chrome` |
+
+Linux respects `CHROME_USER_DATA_DIR`, then `CHROME_CONFIG_HOME` or `XDG_CONFIG_HOME`. For a custom root, use `--user-data-dir "<root>"` consistently. Place it before the subcommand in `chrome_agent_session.py` and after the subcommand in `chrome_cdp_bridge.py`. Keep bindings local to one OS account. Never copy the cache to another computer.
 
 - The first profile directory is usually `Default`.
 - Later profiles are `Profile 1`, `Profile 2`, and so on.

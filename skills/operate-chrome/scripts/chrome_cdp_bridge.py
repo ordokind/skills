@@ -4,8 +4,7 @@
 Chrome 144+ prompts the user to click "Allow remote debugging?" on every new
 WebSocket handshake to chrome://inspect/#remote-debugging. This daemon opens
 exactly ONE WebSocket with a long handshake timeout (default 180s), keeps it
-alive with periodic pings, and serves CLI commands over a private 0600 Unix
-domain socket so the user approves only once per browser session.
+alive with periodic pings, and serves CLI commands over private local IPC so the user approves only once per browser session.
 
 Uses Python 3 standard library only (no third-party packages).
 """
@@ -28,9 +27,10 @@ import time
 from pathlib import Path
 from typing import Any
 
+import chrome_platform as desktop
 
-DEFAULT_USER_DATA_DIR = Path.home() / ".config" / "google-chrome"
-PREFERRED_CACHE_DIR = Path.home() / ".cache" / "operate-chrome"
+DEFAULT_USER_DATA_DIR = desktop.ROOTS[0]
+PREFERRED_CACHE_DIR = desktop.CACHE
 LEGACY_CACHE_DIR = Path.home() / ".cache" / "chrome-profile-lookup"
 PROFILE_DIR_RE = re.compile(r"^(?:Default|Profile [1-9]\d*)$")
 SESSION_ID_RE = re.compile(r"^[A-Za-z0-9_-]+$")
@@ -88,14 +88,16 @@ def validate_session(session: str) -> str:
 
 def cache_dirs() -> list[Path]:
     dirs = [PREFERRED_CACHE_DIR]
-    if LEGACY_CACHE_DIR != PREFERRED_CACHE_DIR:
+    if not desktop.WINDOWS and LEGACY_CACHE_DIR != PREFERRED_CACHE_DIR:
         dirs.append(LEGACY_CACHE_DIR)
     return dirs
 
 
 def ensure_cache_dir(path: Path | None = None) -> Path:
     target = path or PREFERRED_CACHE_DIR
-    target.mkdir(parents=True, exist_ok=True)
+    target.mkdir(mode=0o700, parents=True, exist_ok=True)
+    if desktop.WINDOWS:
+        return target
     try:
         os.chmod(target, 0o700)
     except OSError:
@@ -135,16 +137,7 @@ def read_state(state_path: Path) -> dict[str, Any] | None:
         return None
 
 
-def pid_alive(pid: Any) -> bool:
-    if not isinstance(pid, int) or pid <= 0:
-        return False
-    try:
-        os.kill(pid, 0)
-    except ProcessLookupError:
-        return False
-    except PermissionError:
-        return True
-    return True
+pid_alive = desktop.pid_alive
 
 
 def read_devtools_endpoint(user_data_dir: Path) -> tuple[int, str, str]:
@@ -166,7 +159,10 @@ def read_devtools_endpoint(user_data_dir: Path) -> tuple[int, str, str]:
     return port, ws_path, ws_url
 
 
-def send_unix_request(sock_path: Path, payload: dict[str, Any], timeout: float = 30.0) -> dict[str, Any]:
+def send_request(sock_path: Path, payload: dict[str, Any], timeout: float = 30.0) -> dict[str, Any]:
+    if desktop.WINDOWS:
+        import chrome_pipe
+        return chrome_pipe.request(sock_path, payload, timeout)
     client = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
     client.settimeout(timeout)
     try:
@@ -988,10 +984,15 @@ class BridgeDaemon:
                 pass
 
     def run(self) -> int:
-        # Start Unix server immediately so status/stop work while waiting for Allow.
-        server_thread = threading.Thread(target=self._unix_server_loop, daemon=True)
-        server_thread.start()
+        server_thread = None
+        pipe_key = None
         try:
+            if desktop.WINDOWS:
+                import chrome_pipe
+                pipe_key = chrome_pipe.start_listener(self.sock_path, self.stop_event, self.handle_request)
+            else:
+                server_thread = threading.Thread(target=self._unix_server_loop, daemon=True)
+                server_thread.start()
             port, ws_path, ws_url = read_devtools_endpoint(self.user_data_dir)
             self._set_state(state="waiting_allow", ws_url=ws_url, last_error=None)
             ws = WsClient("127.0.0.1", port, ws_path)
@@ -1019,7 +1020,14 @@ class BridgeDaemon:
             self.stop_event.set()
             if self.ws is not None:
                 self.ws.close()
-            server_thread.join(timeout=2.0)
+            if server_thread:
+                server_thread.join(timeout=2.0)
+            if pipe_key:
+                try:
+                    if self.sock_path.read_bytes() == pipe_key:
+                        self.sock_path.unlink()
+                except OSError:
+                    pass
 
 
 def _session_from_args(args: argparse.Namespace) -> tuple[str, str]:
@@ -1027,7 +1035,7 @@ def _session_from_args(args: argparse.Namespace) -> tuple[str, str]:
     session = validate_session(args.session or default_session_id(directory))
     sock, state = runtime_paths(session)
     current = read_state(state)
-    if sock.exists() or (current and pid_alive(current.get("pid"))):
+    if (sock.exists() and not desktop.WINDOWS) or (current and pid_alive(current.get("pid"))):
         if (not current or current.get("directory") != directory or
                 Path(current["user_data_dir"]).resolve() != Path(args.user_data_dir).expanduser().resolve()):
             raise SystemExit("Bridge belongs to another profile or data directory, or its state is missing.")
@@ -1042,7 +1050,7 @@ def _live_status(session: str) -> dict[str, Any]:
     alive = pid_alive(st.get("pid"))
     if alive and sock_path.exists():
         try:
-            ping = send_unix_request(sock_path, {"op": "ping"}, timeout=2.0)
+            ping = send_request(sock_path, {"op": "ping"}, timeout=2.0)
             if ping.get("ok"):
                 return ping
         except OSError:
@@ -1078,7 +1086,7 @@ def cmd_start(args: argparse.Namespace) -> int:
         stdin=subprocess.DEVNULL,
         stdout=subprocess.DEVNULL,
         stderr=subprocess.DEVNULL,
-        start_new_session=True,
+        **desktop.launch_options(),
         env=os.environ.copy(),
     )
     deadline = time.monotonic() + float(args.wait_ready)
@@ -1130,7 +1138,7 @@ def cmd_stop(args: argparse.Namespace) -> int:
     res: dict[str, Any] = {"ok": True, "session": session, "state": "not_running"}
     if sock_path.exists():
         try:
-            res = send_unix_request(sock_path, {"op": "stop"}, timeout=3.0)
+            res = send_request(sock_path, {"op": "stop"}, timeout=3.0)
         except OSError as exc:
             res = {"ok": True, "session": session, "state": "stopped", "note": str(exc)}
     for path in (sock_path, state_path):
@@ -1153,7 +1161,7 @@ def _call_bridge(args: argparse.Namespace, req: dict[str, Any], timeout: float =
         )
         return 2
     try:
-        res = send_unix_request(sock_path, req, timeout=timeout)
+        res = send_request(sock_path, req, timeout=timeout)
     except OSError as exc:
         eprint(f"Failed to contact bridge socket {sock_path}: {exc}")
         return 2

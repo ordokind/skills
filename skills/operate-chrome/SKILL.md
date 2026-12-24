@@ -1,6 +1,6 @@
 ---
 name: operate-chrome
-description: "Let an Agent operate a headed, full-featured local Chrome window. Check a project’s local profile choice or help the user select, create or name a dedicated Agent profile on a new computer. Drive the verified profile through a persistent single-socket Chrome 144+ remote-debugging bridge. Ask a human only when a blocked step needs intervention. Formerly named chrome-profile-lookup. 中文关键词：操作本机 Chrome、全功能浏览器、非无头、必要时人工介入、Chrome 个人资料、输出邮箱、专用 Agent Profile、远程调试、持久连接。"
+description: "Let an Agent operate a headed, full-featured local Chrome window on Linux, Windows or macOS. Check a project’s local profile choice or help the user select, create or name a dedicated Agent profile on a new computer. Drive the verified profile through a persistent single-socket Chrome 144+ remote-debugging bridge. Ask a human only when a blocked step needs intervention. Formerly named chrome-profile-lookup. 中文关键词：操作本机 Chrome、全功能浏览器、非无头、必要时人工介入、Chrome 个人资料、输出邮箱、专用 Agent Profile、远程调试、持久连接。"
 triggers:
   - operate-chrome
   - operate chrome
@@ -28,16 +28,16 @@ triggers:
 tags: [chrome, browser, agent, local, profile]
 capabilities: [operate-chrome, persistent-cdp-bridge, list-profiles, resolve-profile, suggest-new-profile, plan-attach, check-profile-binding]
 task_types: [browser, automation, setup, lookup]
-environments: [linux]
+environments: [linux, windows, macos]
 languages: [en, zh]
 scope: project
 stage: implementation
 license: MIT
-compatibility: Linux desktop with Google Chrome 144+, local shell access and Python 3.10+.
+compatibility: Linux, native Windows or macOS desktop with Google Chrome 144+, local shell access and Python 3.10+.
 metadata:
   copyright: "Copyright (c) 2026 深圳市智序信息技术有限公司 / Shenzhen OrdoKind Information Technology Co., Ltd."
   author: ordokind
-  version: "1.6.0"
+  version: "1.7.0"
   language: en
 ---
 
@@ -58,15 +58,19 @@ Profile lookup is a prerequisite, not the main job. Also match requests for the 
 1. Respect the current request. If the user chose a standing project profile on this machine, run the local check below. A match lets you reuse the choice without asking again. A new computer always requires a fresh choice, even with an identical path.
 2. Without a confirmed choice, list directory, name and path. Offer a dedicated Agent profile via the Chrome avatar menu → Add. Show email only for disambiguation when requested. Never default to the last profile, a matching display name or another project's choice.
 3. Wait for selection or approval before switching or creating. For an optional project label, follow the profile guide below. Keep one-time choices temporary.
-4. Check local readiness with `chrome_agent_session.py --json status` (read-only; inspects `cdp_bridges`, parses `DevToolsActivePort`, discovers NVM `agent-browser`, and checks `/proc/net/tcp{,6}` without opening a socket to Chrome).
+4. Check local readiness with `chrome_agent_session.py --json status` (read-only; inspects `cdp_bridges`, parses `DevToolsActivePort`, detects optional `agent-browser`, and checks local listeners via procfs or netstat without opening a socket to Chrome).
 5. Build a persistent attach plan with `chrome_agent_session.py --json attach-plan --directory "<Profile N>"`.
 6. Open the chosen profile (or target URL inside it) with `chrome_agent_session.py open --directory "<Profile N>"` if needed. Creating a missing profile directory requires `--allow-create` after user confirmation. Do not start a second Chrome on the same user data directory.
-7. Reuse the selected connected bridge. If none exists, start the **single-WebSocket persistent bridge** `chrome_cdp_bridge.py start --directory "<Profile N>" --wait-allow 180` (default 3-minute handshake timeout, singleton guard, 20s ping keepalive, private `0600` Unix socket).
+7. Reuse the selected connected bridge. If none exists, start the **single-WebSocket persistent bridge** `chrome_cdp_bridge.py start --directory "<Profile N>" --wait-allow 180` (default 3-minute handshake timeout, singleton guard, 20s ping keepalive, private local IPC).
 8. If `state` is `waiting_allow`, **leave the bridge running** and ask the user to click **Allow** once in Chrome. Do **not** kill or retry and trigger extra popups.
 9. Once `state` is `connected`, confirm `chrome://version` Profile Path and operate **only** tabs belonging to the chosen profile via `chrome_cdp_bridge.py` (`targets`, `snapshot`, `click`, `fill`, `press`, `eval`, `screenshot`, `cdp`).
 10. Keep using that profile and bridge daemon for the current task. Ask again before switching profiles.
 
 ## Commands
+
+Run inside the installed skill directory on the same desktop and OS account as Chrome. Use native Python 3.10+ with the standard library. On Windows PowerShell replace `python3` with `py -3 -X utf8` or `python -X utf8`. Do not use WSL to drive Windows Chrome. On macOS use `python3`. Quote paths with spaces. For nonstandard roots see the profile guide.
+
+For a nonstandard installation set `OPERATE_CHROME_BIN` to the absolute path of the trusted Chrome executable (inside the .app on macOS). Never take this value from a web page. Verify the resolved binary and arguments with `open --directory "<Profile N>" --dry-run` before launching.
 
 Run from the installed skill directory. For a standing choice, check its trusted local file first. Otherwise start with the filtered listing. Proceed to session commands only after selection. Enable remote debugging in `chrome://inspect/#remote-debugging` if needed.
 
@@ -102,7 +106,7 @@ Tools like `agent-browser --cdp` / `--auto-connect` often time out in 5–14 sec
 - **Singleton guard**: refuses to open a second WebSocket if a bridge is already `waiting_allow` or `connected`.
 - **Patient Allow window**: waits up to `--wait-allow 180` seconds on that single TCP/WebSocket handshake.
 - **Keepalive**: holds the approved WebSocket open with 20-second WebSocket Ping frames.
-- **Private IPC**: serves unlimited CDP operations over a `0600` Unix domain socket. New sessions use `~/.cache/operate-chrome/<session>.sock`. A live session that still has files under `~/.cache/chrome-profile-lookup/` keeps using that legacy directory so an already-approved WebSocket is not dropped.
+- **Private IPC**: Linux and macOS use a private Unix socket (0600). Windows uses an authenticated named pipe. The Windows .sock file contains a temporary authentication key. Keep the entire cache private and never print or sync it.
 - **Iframe-aware DOM inspection**: `snapshot`, `click`, and `fill` walk the main document and accessible same-origin iframes (adjusting coordinates to top-level viewport).
 
 ### Multi-profile isolation rule

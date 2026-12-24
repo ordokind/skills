@@ -7,6 +7,7 @@ import sys
 from datetime import date
 from pathlib import Path
 
+from chrome_platform import ROOTS
 from list_chrome_profiles import load_local_state
 
 
@@ -30,7 +31,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--project", required=True)
     parser.add_argument("--user-data-dir", type=Path,
-                        default=Path.home() / ".config" / "google-chrome")
+                        default=ROOTS[0])
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--check", type=Path, help="Check a trusted local record.")
     mode.add_argument("--prepare", type=Path, metavar="PROFILE_PATH",

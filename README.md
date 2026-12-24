@@ -56,7 +56,7 @@ npx skills add ordokind/skills --skill zoho-mail-free
 
 ## Operate Chrome · 操作有界面的 Chrome
 
-Drive a visible Chrome window on Linux with Python 3.10+ and Chrome 144+. Choose a dedicated profile per project, verify it locally and reuse the approved connection.
+Drive a visible Chrome window on Linux, Windows or macOS with Python 3.10+ and Chrome 144+. Choose a dedicated profile per project, verify it locally and reuse the approved connection.
 
 可按项目记住本机专用 Chrome 资料，换机时重新选择或新建。遇到 PIN、Passkey、验证码、宿主拦截或 Chrome 授权提示时，由你接手。
 
@@ -64,7 +64,7 @@ Drive a visible Chrome window on Linux with Python 3.10+ and Chrome 144+. Choose
 npx skills add ordokind/skills --skill operate-chrome
 ```
 
-[operate-chrome/v1.6.0](skills/operate-chrome/SKILL.md) · [中文指南](skills/operate-chrome/README.zh-CN.md) · [MIT](skills/operate-chrome/LICENSE)
+[operate-chrome/v1.7.0](skills/operate-chrome/SKILL.md) · [中文指南](skills/operate-chrome/README.zh-CN.md) · [MIT](skills/operate-chrome/LICENSE)
 
 ## Operate Android · 操作安卓手机
 

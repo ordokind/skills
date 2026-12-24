@@ -4,7 +4,9 @@
 
 ## 用法
 
-需要 Linux 桌面、Chrome 144+ 和 Python 3.10+。进入安装后的技能目录，已绑定的项目先做下方的本机检查。首次使用执行列表查询，选定后再把 `<Profile N>` 换成实际目录名。按需在 `chrome://inspect/#remote-debugging` 开启远程调试。
+支持 Linux、Windows 和 macOS 桌面。需要 Chrome 144+ 和 Python 3.10+，只依赖标准库。使用运行 Chrome 的系统账号。Windows 请在原生 PowerShell 中把下方 `python3` 换为 `py -3 -X utf8` 或 `python -X utf8`，不要通过 WSL 操作 Windows Chrome。macOS 和 Linux 使用 `python3`。
+
+进入安装后的技能目录，已绑定的项目先做下方的本机检查。首次使用执行列表查询，选定后再把 `<Profile N>` 换成实际目录名。按需在 `chrome://inspect/#remote-debugging` 开启远程调试。
 
 ```bash
 python3 scripts/list_chrome_profiles.py --json --fields directory,name,path,exists
@@ -18,9 +20,19 @@ python3 scripts/chrome_cdp_bridge.py --json targets --directory "<Profile N>" --
 - `chrome_cdp_bridge.py` 仅使用 Python 3 标准库，针对 Chrome 144+ 每次 WebSocket 握手都会弹「Allow remote debugging?」的问题：
   - 单例守护：已有 `waiting_allow` / `connected` 桥时绝不重复建连。
   - 耐心等待：默认 `--wait-allow 180` 秒等待你点击一次 **Allow**，不会像短超时工具那样频繁超时重连导致连续弹窗。
-  - 长连接保活：连接成功后每 20 秒发送 Ping 保活。新会话写入 `~/.cache/operate-chrome/<session>.sock`（`0600`）；若旧目录 `~/.cache/chrome-profile-lookup/` 仍有存活会话，继续复用该路径，避免已批准的连接被丢掉。随后执行 `targets`、`snapshot`、`click`、`fill`、`press`、`eval`、`screenshot`、`cdp`。
-- `status` 只读检查进程、桥状态和 `/proc/net/tcp{,6}` 监听状态，**不会触发 Chrome 允许弹窗**。
+  - 长连接保活：连接成功后每 20 秒发送 Ping 保活。Linux 和 macOS 使用权限为 0600 的 Unix 套接字。Windows 使用经过身份验证的命名管道，缓存中的 .sock 文件含临时密钥，禁止输出或同步。随后执行 `targets`、`snapshot`、`click`、`fill`、`press`、`eval`、`screenshot`、`cdp`。
+- `status` 只读检查进程、桥状态和本机监听状态（Linux 使用 procfs，Windows 和 macOS 使用 netstat），**不会触发 Chrome 允许弹窗**。
 - `open` 在目标资料目录不存在时默认拒绝创建，须用户确认后显式加 `--allow-create`。
+
+### 默认位置
+
+| 系统 | Chrome 稳定版数据目录 | 桥接缓存 |
+| --- | --- | --- |
+| Linux | `~/.config/google-chrome` | `~/.cache/operate-chrome` |
+| Windows | `%LOCALAPPDATA%\Google\Chrome\User Data` | `%LOCALAPPDATA%\operate-chrome` |
+| macOS | `~/Library/Application Support/Google/Chrome` | `~/Library/Caches/operate-chrome` |
+
+非标准安装可把 `OPERATE_CHROME_BIN` 设为可信 Chrome 可执行文件的绝对路径，macOS 指向 .app 内的实际程序。自定义根目录时，给 `chrome_agent_session.py` 的子命令前和 `chrome_cdp_bridge.py` 的子命令后分别加上 `--user-data-dir "数据目录"`。先用 `open --directory "Profile 1" --dry-run` 检查启动参数，示例编号需换成已确认的资料。
 
 ## 记住本机的项目资料
 

@@ -25,12 +25,12 @@ class ProfileBinding(unittest.TestCase):
         prepared = self.call("--prepare", self.path)
         self.assertEqual(prepared.returncode, 0, prepared.stderr)
         self.assertNotIn("hidden", prepared.stdout)
-        self.record.write_text(prepared.stdout)
+        self.record.write_text(prepared.stdout, encoding="utf-8")
 
     def call(self, *args, project="demo"):
         return subprocess.run([sys.executable, "-B", SCRIPT, "--project", project,
                                "--user-data-dir", self.root, *args],
-                              capture_output=True, text=True, check=False)
+                              capture_output=True, text=True, encoding="utf-8", check=False)
 
     def reject(self, *args, **kwargs):
         result = self.call(*args, **kwargs)
@@ -54,7 +54,7 @@ class ProfileBinding(unittest.TestCase):
         self.reject("--check", self.record, project="another")
         self.reject("--prepare", self.root / "other" / self.path.name)
         for field in ["profile_path", "directory", "directory_id", "display_name"]:
-            old = json.loads(self.record.read_text())
+            old = json.loads(self.record.read_text(encoding="utf-8"))
             self.record.write_text(json.dumps({**old, field: "../Default"}))
             self.reject("--check", self.record)
             self.record.write_text(json.dumps(old))
@@ -68,8 +68,13 @@ class ProfileBinding(unittest.TestCase):
     def test_missing_redirected_or_replaced_directory(self):
         old = self.path.rename(self.root / "old")
         self.reject("--check", self.record)
-        self.path.symlink_to(old)
-        self.reject("--check", self.record)
-        self.path.unlink()
+        try:
+            self.path.symlink_to(old, target_is_directory=True)
+        except OSError as exc:
+            if getattr(exc, "winerror", None) != 1314:
+                raise
+        else:
+            self.reject("--check", self.record)
+            self.path.unlink()
         self.path.mkdir()
         self.reject("--check", self.record)
