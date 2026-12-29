@@ -4,6 +4,14 @@ Public Agent Skills by OrdoKind. Each skill carries its own license and installa
 
 智序公开技能仓。每项技能均附独立许可与运行说明。
 
+## OrdoKind Vault · 跨 AI 个人数据
+
+Use authorized Vault context when relevant, or prepare a reviewed handoff for a host without MCP. The Skill contains guidance only. The optional hosted connector is separately authorized and read-only; it does not read on-device profile fields.
+
+在原来的 AI 里按需使用你授权的 Vault 摘要；未连接时可预览并复制交接卡。公开技能包不携带个人资料，连接器由用户独立授权。
+
+`ordokind-vault/v0.3.1` · [Skill](skills/ordokind-vault/SKILL.md) · [中文说明](skills/ordokind-vault/README.zh-CN.md) · [MIT](skills/ordokind-vault/LICENSE)
+
 ## Skill Size Audit · 技能体积检查
 
 Find oversized skills, CSV-heavy assets, and duplicate skill folders. Compare disk usage before and after a skill loads additional resources. The bundled auditor runs offline with Python 3.10+ on Linux, macOS, or WSL.
