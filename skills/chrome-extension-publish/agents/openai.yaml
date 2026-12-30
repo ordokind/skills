@@ -1,0 +1,4 @@
+interface:
+  display_name: "Chrome Extension Publish"
+  short_description: "Register a Chrome Web Store developer account and publish a browser extension"
+  default_prompt: "Use $chrome-extension-publish to register the Chrome Web Store developer account, complete trader verification, and submit an extension for review."

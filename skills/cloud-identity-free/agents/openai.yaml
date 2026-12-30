@@ -1,0 +1,4 @@
+interface:
+  display_name: "Cloud Identity Free"
+  short_description: "Register Google Cloud Identity Free on a domain that already receives mail, without moving MX records"
+  default_prompt: "Use $cloud-identity-free to register Google Cloud Identity Free, verify the domain with a TXT record, and keep the existing mail service."

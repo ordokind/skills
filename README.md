@@ -62,6 +62,30 @@ npx skills add ordokind/skills --skill zoho-mail-free
 
 [zoho-mail-free/v1.2.0](skills/zoho-mail-free/SKILL.md) · [中文指南](skills/zoho-mail-free/references/setup-zh.md) · [中文说明](skills/zoho-mail-free/README.zh-CN.md) · [MIT](skills/zoho-mail-free/LICENSE)
 
+## Cloud Identity Free · Google 企业身份注册
+
+Register Google Cloud Identity Free on a domain that already receives mail. Verify the domain with a TXT record and keep the existing mail service.
+
+在已经能收信的域名上注册 Google Cloud Identity Free。域名验证只加 TXT，保留现有邮件服务。
+
+```bash
+npx skills add ordokind/skills --skill cloud-identity-free
+```
+
+[cloud-identity-free/v1.0.0](skills/cloud-identity-free/SKILL.md) · [中文步骤](skills/cloud-identity-free/references/setup-zh.md) · [中文说明](skills/cloud-identity-free/README.zh-CN.md) · [MIT](skills/cloud-identity-free/LICENSE)
+
+## Chrome Extension Publish · Chrome 扩展发布
+
+Register a Chrome Web Store developer account, complete trader verification when required, and submit an extension for review. Keep the publisher brand name separate from the legal name on the business license.
+
+注册 Chrome 网上应用店开发者账号，按需完成 Trader 认证，并提交扩展审核。发布者品牌名和营业执照法定名称分开填写。
+
+```bash
+npx skills add ordokind/skills --skill chrome-extension-publish
+```
+
+[chrome-extension-publish/v1.0.0](skills/chrome-extension-publish/SKILL.md) · [中文步骤](skills/chrome-extension-publish/references/publish-zh.md) · [中文说明](skills/chrome-extension-publish/README.zh-CN.md) · [MIT](skills/chrome-extension-publish/LICENSE)
+
 ## Operate Chrome · 操作有界面的 Chrome
 
 Drive a visible Chrome window on Linux, Windows or macOS with Python 3.10+ and Chrome 144+. Choose a dedicated profile per project, verify it locally and reuse the approved connection.
