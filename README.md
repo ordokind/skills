@@ -97,3 +97,15 @@ npx skills add ordokind/skills --skill operate-iphone
 ```
 
 [operate-iphone/v1.0.0](skills/operate-iphone/SKILL.md) · [中文指南](skills/operate-iphone/README.zh-CN.md) · [MIT](skills/operate-iphone/LICENSE)
+
+## China Website Filing · 中国大陆网站备案
+
+Walk through ICP filing for a website hosted in mainland China, launch it with the right footer number, and prepare the public security filing. Includes an offline checker for footer numbers and deadlines.
+
+覆盖 ICP 备案准备与提交、通过后的备案号悬挂和上线验收、公安联网备案材料整理与期限跟踪。
+
+```bash
+npx skills add ordokind/skills --skill china-website-filing
+```
+
+[china-website-filing/v1.0.0](skills/china-website-filing/SKILL.md) · [上线检查](skills/china-website-filing/references/launch-zh.md) · [公安备案](skills/china-website-filing/references/police-filing-zh.md) · [MIT](skills/china-website-filing/LICENSE)
