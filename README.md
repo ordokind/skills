@@ -42,25 +42,25 @@ npx skills add ordokind/skills --skill tencent-exmail-dns
 
 Plan and register Tencent WeCom Mail Free to maximize all 3 free Public Mailboxes and 15 free alias slots (18 total public addresses), with Use Member isolation, console pitfalls, and a redacted alias-to-primary ledger.
 
-规划并注册腾讯企业微信邮箱免费版，用满 3 个公共邮箱与 15 个免费别名（共 18 个免费公共地址），覆盖方案选型、后台避坑、客户端专用密码规划与脱敏别名台账。
+规划并注册腾讯企业微信邮箱免费版，用满 3 个公共邮箱与 15 个免费别名（共 18 个免费公共地址），按业务分类挂别名，覆盖方案选型、后台避坑、客户端专用密码规划与脱敏别名台账。
 
 ```bash
 npx skills add ordokind/skills --skill tencent-exmail-free
 ```
 
-[tencent-exmail-free/v1.0.1](skills/tencent-exmail-free/SKILL.md) · [中文指南](skills/tencent-exmail-free/references/planning-and-setup-zh.md) · [中文说明](skills/tencent-exmail-free/README.zh-CN.md) · [MIT](skills/tencent-exmail-free/LICENSE)
+[tencent-exmail-free/v1.1.0](skills/tencent-exmail-free/SKILL.md) · [中文指南](skills/tencent-exmail-free/references/planning-and-setup-zh.md) · [中文说明](skills/tencent-exmail-free/README.zh-CN.md) · [MIT](skills/tencent-exmail-free/LICENSE)
 
 ## Zoho Mail Free · 自有域名免费企业邮箱（最高 150 个地址）
 
 Register your domain first and confirm DNS control. Maximize Zoho Forever Free with up to 5 users x 30 addresses (150 free overseas-ready addresses), verify DNS records, isolate aliases cleanly, and test bidirectional delivery with an external inbox.
 
-请先注册域名并确认权威 DNS 管理权限。面向海外平台规划并用满 Zoho 永久免费版 5 个用户 × 30 个地址（最高 150 个免费邮箱），规范管理别名隔离、DNS 核查与双向收发实测。
+请先注册域名并确认权威 DNS 管理权限。面向海外平台规划并用满 Zoho 永久免费版 5 个用户 × 30 个地址（最高 150 个免费邮箱），按业务分类新建用户或挂别名，并做 DNS 核查与双向收发实测。
 
 ```bash
 npx skills add ordokind/skills --skill zoho-mail-free
 ```
 
-[zoho-mail-free/v1.1.1](skills/zoho-mail-free/SKILL.md) · [中文指南](skills/zoho-mail-free/references/setup-zh.md) · [中文说明](skills/zoho-mail-free/README.zh-CN.md) · [MIT](skills/zoho-mail-free/LICENSE)
+[zoho-mail-free/v1.2.0](skills/zoho-mail-free/SKILL.md) · [中文指南](skills/zoho-mail-free/references/setup-zh.md) · [中文说明](skills/zoho-mail-free/README.zh-CN.md) · [MIT](skills/zoho-mail-free/LICENSE)
 
 ## Operate Chrome · 操作有界面的 Chrome
 

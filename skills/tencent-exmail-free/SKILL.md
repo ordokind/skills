@@ -25,7 +25,7 @@ scope: project
 stage: implementation
 license: MIT
 metadata:
-  version: "1.0.1"
+  version: "1.1.0"
   author: ordokind
   language: en
   copyright: "Copyright (c) 2026 深圳市智序信息技术有限公司 / Shenzhen OrdoKind Information Technology Co., Ltd."
@@ -70,7 +70,7 @@ Confirm each item before creating mailboxes or aliases:
 
 ## 3. Choose a Quota Allocation Plan (Maximize All 15 Alias Slots)
 
-**Core rule**: Never bind external business identities, customer support, payment accounts, or platform logins (`mp@`, `service@`, `mini@`, `pay@`) to an individual employee's Member mailbox. Staff turnover will break account recovery and lose historical mail. Always anchor them on **Public Mailboxes** and their **aliases**.
+**Core rule**: Group addresses by business category. Put aliases on the public mailbox that owns that category, and create another public mailbox when a category needs its own inbox. Never bind external business identities, customer support, payment accounts, or platform logins (`mp@`, `service@`, `mini@`, `pay@`) to an individual employee's Member mailbox. Staff turnover will break account recovery and lose historical mail.
 
 ### Plan A (Recommended): 2 Active + 1 Reserved Isolation Slot
 

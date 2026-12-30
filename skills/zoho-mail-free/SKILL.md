@@ -21,7 +21,7 @@ scope: project
 stage: implementation
 license: MIT
 metadata:
-  version: "1.1.1"
+  version: "1.2.0"
   author: ordokind
   language: en
   copyright: "Copyright (c) 2026 深圳市智序信息技术有限公司 / Shenzhen OrdoKind Information Technology Co., Ltd."
@@ -49,20 +49,24 @@ Reply in the user's preferred language. For Chinese walkthroughs, worked 150-add
 
 Position Zoho Mail Free on an international domain (e.g., `.com`) for **overseas platforms and high-volume aliases** where strong international deliverability matters: GitHub, Apple Developer, Google Cloud/Play, Cloudflare, Stripe/international SaaS, global business/press inquiries, sub-projects, and test accounts.
 
+### Organize by business category
+
+Group every address by the business it serves, then hang its aliases on that category's mailbox. Create a new user when the category needs its own inbox and password. Do not attach every new address to the first mailbox, and do not spend a user slot on a single address.
+
 ### Choose an Allocation Plan
 
-- **Plan A (Recommended for Solo Founders / Small Teams) — Expandable & Reserved Isolation**:
-  - Start with **1–2 users** and keep **Users 3–5** empty as reserved isolation slots (`90` reserved address capacity):
-    - User 1 (`hello@example.com`, Super Admin): primary external/global ops inbox + up to **29 aliases** (e.g., `business@`, `support@`, `press@`, `billing@`, `legal@`, `security@`, `privacy@`, `partners@`, etc.).
-    - User 2 (optional, `dev@example.com`): overseas developer platforms, cloud SaaS, sub-projects, and test accounts + up to **29 aliases** (e.g., `github@`, `cloudflare@`, `apple@`, `google@`, `stripe@`, `saas-01@`, etc.).
-  - Scale into Users 3–5 only when distinct teammates or business lines require separate logins and private inboxes.
+- **Plan A (Recommended for Solo Founders / Small Teams) — Business categories, with reserved isolation**:
+  - Open the categories you actually use. Keep unused user slots empty (`Users 3–5` reserve `90` addresses):
+    - **User 1 — External contact** (`hello@example.com`, Super Admin): public and company-facing mail. Aliases: `business@`, `support@`, `press@`, `partners@`, `sales@`, `billing@`, `legal@`, `privacy@`, `security@`.
+    - **User 2 — Developer and cloud platforms** (`dev@example.com`): create this user when developer, cloud, or store accounts start. Aliases: `google@`, `chrome@`, `github@`, `cloudflare@`, `apple@`, `stripe@`, `npm@`, plus numbered slots such as `saas-01@` and `test-01@`.
+  - Add a later user only for another business line, teammate, or contractor that must not read the existing inboxes.
 - **Plan B — Immediate 5-Way Isolation**:
-  - Allocate all **5 users** across 5 distinct teams/roles (e.g., Exec/Admin, Support/Sales, Dev/Cloud, Growth/Marketing, Finance/Ops), each with `1 primary + 29 aliases` = **`150` free addresses** with fully isolated inboxes and passwords.
+  - Allocate all **5 users** across 5 distinct business lines (e.g., External contact, Developer/Cloud, Finance, Growth, Operations), each with `1 primary + 29 aliases` = **`150` free addresses** and separate passwords.
 
 ### Alias vs. Separate User Rule (Critical)
 
-- **Always add aliases in Admin Console**: Go to `mailadmin.zoho.com -> Users -> <target user> -> Mail Settings -> Email Alias`. Keep `Set as Mailbox Address` **unchecked** so the primary address does not change. Aliases created here auto-sync to webmail `My Email Addresses` for both inbound delivery and outbound `From:` switching.
-- **Security boundary**: All aliases under one user **share the exact same inbox and password**. Whenever a teammate or contractor must **not** read existing mail, create a separate User (`Users -> Add`, up to 5 free) instead of an alias.
+- **Add aliases on the owning mailbox**: Go to `mailadmin.zoho.com -> Users -> <target user> -> Mail Settings -> Email Alias`. Keep `Set as Mailbox Address` **unchecked** so the primary address does not change. Aliases created here auto-sync to webmail `My Email Addresses` for both inbound delivery and outbound `From:` switching.
+- **Same inbox, same password**: Every alias under one user shares that user's mailbox and login. A new business category that must stay out of the public inbox gets its own user (`Users -> Add`, up to 5 free). A teammate or contractor who must not read existing mail also gets a separate user.
 
 ### Optional Dual-Domain Pairing (Zero Routing Conflict)
 

@@ -29,15 +29,17 @@
 
 ## 三、两种 150 名额分配方案
 
-### 方案 A（推荐）：核心团队先开 1–2 个用户，预留 3–4 个独立隔离槽位
+先按业务分类，再决定别名挂在哪个主箱。同一类业务的地址做成别名；这一类需要独立收件箱和独立密码时，就新建用户。不要把后来的地址全部挂到第一个主箱上，也不要为一个地址单独占掉一个用户名额。
 
-适合个人创始人或小团队起步。既有清晰的业务与开发分流，又保留未来员工权限隔离的空间（预留 3 个用户 = 保留 `90` 个隔离地址潜力）：
+### 方案 A（推荐）：按业务分类开箱，预留隔离槽位
 
-| 用户槽位 | 建议主邮箱 | 建议用途 | 最多 29 个别名规划示例 |
+适合个人创始人或小团队。对外联络和开发云平台分成两个收件箱，其余用户槽位留给以后真正需要隔离的业务线（预留 3 个用户 = 保留 `90` 个地址）：
+
+| 用户槽位 | 建议主邮箱 | 业务分类 | 别名 |
 | --- | --- | --- | --- |
-| **用户 1** | `hello@example.com`（超级管理员） | 对外官网、商务与客服 | `business@`、`support@`、`press@`、`billing@`、`legal@`、`privacy@`、`security@`、`partners@`、`sales@`……（最多 29 个） |
-| **用户 2（按需）** | `dev@example.com` | 海外开发者平台、云厂商与子项目 | `github@`、`apple@`、`google@`、`cloudflare@`、`stripe@`、`npm@`、`saas-01@`、`test-01@`……（最多 29 个） |
-| **用户 3–5（预留）** | 暂空 | 未来需要权限隔离的新成员或新业务线 | 每个用户各享 `1 主 + 29 别名 = 30 个`（共留出 `90` 个名额） |
+| **用户 1** | `hello@example.com`（超级管理员） | 对外联络：官网、商务、客服、媒体、账单、法务、隐私、安全 | `business@`、`support@`、`press@`、`partners@`、`sales@`、`billing@`、`legal@`、`privacy@`、`security@` |
+| **用户 2** | `dev@example.com` | 开发与云平台：开始注册开发者、云厂商或商店账号时新建 | `google@`、`chrome@`、`github@`、`cloudflare@`、`apple@`、`stripe@`、`npm@`、`saas-01@`、`test-01@` |
+| **用户 3–5（预留）** | 暂空 | 以后需要独立收件箱的新业务线或协作者 | 每个用户 `1 主 + 29 别名 = 30 个`（共留出 `90` 个名额） |
 
 ### 方案 B：立即用满 5 个独立收件箱（5 × 30 = 150）
 
@@ -80,16 +82,16 @@
               "aliases": [
                 "business@example.com",
                 "support@example.com",
-                "press@example.com"
+                "billing@example.com"
               ]
             },
             {
               "primary": "dev@example.com",
-              "role": "overseas_platforms",
+              "role": "developer_and_cloud",
               "aliases": [
-                "github@example.com",
-                "cloudflare@example.com",
-                "stripe@example.com"
+                "google@example.com",
+                "chrome@example.com",
+                "github@example.com"
               ]
             }
           ]
@@ -98,10 +100,10 @@
       "alias_to_primary": {
         "business@example.com": "hello@example.com",
         "support@example.com": "hello@example.com",
-        "press@example.com": "hello@example.com",
-        "github@example.com": "dev@example.com",
-        "cloudflare@example.com": "dev@example.com",
-        "stripe@example.com": "dev@example.com"
+        "billing@example.com": "hello@example.com",
+        "google@example.com": "dev@example.com",
+        "chrome@example.com": "dev@example.com",
+        "github@example.com": "dev@example.com"
       }
     }
   }
