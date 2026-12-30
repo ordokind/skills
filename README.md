@@ -109,3 +109,15 @@ npx skills add ordokind/skills --skill china-website-filing
 ```
 
 [china-website-filing/v1.0.0](skills/china-website-filing/SKILL.md) · [上线检查](skills/china-website-filing/references/launch-zh.md) · [公安备案](skills/china-website-filing/references/police-filing-zh.md) · [MIT](skills/china-website-filing/LICENSE)
+
+## Skill Naming · 技能命名
+
+Name and review Agent Skills so people and agents can find them. Check official kebab-case rules, write a discoverable description, and keep a published identifier stable. Includes an offline checker.
+
+为 Agent Skill 选择功能型标识、撰写可发现的描述，并核对官方命名约束。已发布技能优先保持安装标识稳定。附带离线检查器。
+
+```bash
+npx skills add ordokind/skills --skill skill-naming
+```
+
+[skill-naming/v1.0.0](skills/skill-naming/SKILL.md) · [命名规则](skills/skill-naming/references/naming-rules.md) · [中文说明](skills/skill-naming/README.zh-CN.md) · [MIT](skills/skill-naming/LICENSE)
