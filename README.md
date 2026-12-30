@@ -48,7 +48,7 @@ Plan and register Tencent WeCom Mail Free to maximize all 3 free Public Mailboxe
 npx skills add ordokind/skills --skill tencent-exmail-free
 ```
 
-[tencent-exmail-free/v1.1.0](skills/tencent-exmail-free/SKILL.md) · [中文指南](skills/tencent-exmail-free/references/planning-and-setup-zh.md) · [中文说明](skills/tencent-exmail-free/README.zh-CN.md) · [MIT](skills/tencent-exmail-free/LICENSE)
+[tencent-exmail-free/v1.1.1](skills/tencent-exmail-free/SKILL.md) · [中文指南](skills/tencent-exmail-free/references/planning-and-setup-zh.md) · [中文说明](skills/tencent-exmail-free/README.zh-CN.md) · [MIT](skills/tencent-exmail-free/LICENSE)
 
 ## Zoho Mail Free · 自有域名免费企业邮箱（最高 150 个地址）
 
@@ -86,18 +86,6 @@ npx skills add ordokind/skills --skill chrome-extension-publish
 
 [chrome-extension-publish/v1.0.0](skills/chrome-extension-publish/SKILL.md) · [中文步骤](skills/chrome-extension-publish/references/publish-zh.md) · [中文说明](skills/chrome-extension-publish/README.zh-CN.md) · [MIT](skills/chrome-extension-publish/LICENSE)
 
-## Operate Chrome · 操作有界面的 Chrome
-
-Drive a visible Chrome window on Linux, Windows or macOS with Python 3.10+ and Chrome 144+. Choose a dedicated profile per project, verify it locally and reuse the approved connection.
-
-可按项目记住本机专用 Chrome 资料，换机时重新选择或新建。遇到 PIN、Passkey、验证码、宿主拦截或 Chrome 授权提示时，由你接手。
-
-```bash
-npx skills add ordokind/skills --skill operate-chrome
-```
-
-[operate-chrome/v1.7.0](skills/operate-chrome/SKILL.md) · [中文指南](skills/operate-chrome/README.zh-CN.md) · [MIT](skills/operate-chrome/LICENSE)
-
 ## Operate Android · 操作安卓手机
 
 Use ADB on Linux to inspect and operate an authorized phone. Recheck the screen before tapping and verify the result afterwards. Python 3.10+ and Android Platform Tools are required. Optional scrcpy supports mirroring and recording. Automated UTF-8 paste requires scrcpy 3.3.4.
@@ -108,7 +96,7 @@ Use ADB on Linux to inspect and operate an authorized phone. Recheck the screen 
 npx skills add ordokind/skills --skill operate-android
 ```
 
-[operate-android/v1.0.0](skills/operate-android/SKILL.md) · [中文指南](skills/operate-android/README.zh-CN.md) · [MIT](skills/operate-android/LICENSE)
+[operate-android/v1.0.1](skills/operate-android/SKILL.md) · [中文指南](skills/operate-android/README.zh-CN.md) · [MIT](skills/operate-android/LICENSE)
 
 ## Operate iPhone · 操作 iPhone / iPad
 

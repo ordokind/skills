@@ -12,7 +12,6 @@
 | **`tencent-exmail-free`**（本技能） | 注册前置核对、免费额度盘点（3+15=18）、方案 A/B 规划、公共邮箱与别名创建避坑、SMTP 客户端密码规划、私有 `alias -> primary` 映射 |
 | `tencent-exmail-dns` | 权威邮件解析配置、注册商字段映射与外部收件箱认证头排查 |
 | `zoho-mail-free` | 可选的海外 `.com` 域名免费邮局配置（与 `.cn` 零路由冲突互补） |
-| `operate-chrome` | 需要 AI 操作有界面本机 Chrome 协助后台配置时调用 |
 
 ## 常见用法
 

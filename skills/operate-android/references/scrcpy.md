@@ -6,7 +6,7 @@ when clipboard sharing is unwanted. To check scanner compatibility, open
 the scanner while mirroring, compare both previews and use only a designated
 test code. Exit without following links or authorizing a login.
 
-For authorized silent recording add `--record=NEW.mp4` in a private folder.
+For user-approved video-only recording (no audio stream, using `--no-audio`), add `--record=NEW.mp4` in a private folder and keep the screen-mirroring window visible so the device owner always sees active capture.
 Stop cleanly and check duration, streams and playback. Android 10 cannot use
 [scrcpy audio forwarding](https://github.com/Genymobile/scrcpy/blob/master/doc/audio.md).
 For Android 11+ omit `--no-audio` if requested, unlock before starting on 11,

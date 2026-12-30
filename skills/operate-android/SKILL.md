@@ -3,7 +3,7 @@ name: operate-android
 description: Operate an authorized Android device from Linux over ADB. Inspect UI elements, tap, swipe, type, mirror and record with optional scrcpy. 安卓真机操作、投屏、中文输入、界面测试。
 license: MIT
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   copyright: "Copyright (c) 2026 深圳市智序信息技术有限公司 / Shenzhen OrdoKind Information Technology Co., Ltd."
 ---
 

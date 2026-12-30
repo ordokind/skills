@@ -25,7 +25,7 @@ scope: project
 stage: implementation
 license: MIT
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   author: ordokind
   language: en
   copyright: "Copyright (c) 2026 深圳市智序信息技术有限公司 / Shenzhen OrdoKind Information Technology Co., Ltd."
@@ -42,7 +42,6 @@ For detailed Chinese UI paths, worked allocation tables (`example.cn` / `example
 - **`tencent-exmail-free` (this skill)**: Prerequisites, free-tier quota verification, 3+15=18 address allocation, WeCom console setup, Use Member isolation, IMAP/SMTP client password planning, and private `alias -> primary` ledger.
 - **`tencent-exmail-dns`**: Authoritative mail DNS configuration and delivery authentication checks.
 - **`zoho-mail-free`**: Optional secondary overseas `.com` domain hosting (separate mail-routing zones, no conflict with `.cn`).
-- **`operate-chrome`**: Optional headed local Chrome automation when driving the WeCom Admin Console.
 
 ## 1. Verify Live Free-Tier Quotas First
 
@@ -106,9 +105,9 @@ Because each domain owns its own mail-routing records, both providers coexist cl
    - When multiple aliases share one inbox, configure mail rules matching the `To:` header to sort verification codes and notices into dedicated folders automatically.
 5. **Client / SMTP Access (`Get password`)**:
    - WeCom Public Mailboxes support Exchange / IMAP / SMTP via `Get password` (server `wecom.work`).
-   - Generate client passwords **only** when a tool or app genuinely needs SMTP/IMAP access.
+   - Client passwords are generated and managed exclusively by the human administrator in the WeCom Admin Console, only when a tool or app genuinely needs SMTP/IMAP access, and stored only in the operator's OS keychain or secret manager.
    - Note: Removing a Use Member automatically invalidates that member's client password.
-   - **Security**: Never print, screenshot, or commit plaintext passwords or auth codes.
+   - **Security**: The agent never generates, views, requests, writes to files, or tests login with client passwords. Never print, screenshot, or commit plaintext passwords or auth codes. Record only the boolean `smtp_auth_configured` in the ledger.
 
 ## 5. Private `alias -> primary` Ledger & Verification
 
@@ -127,7 +126,7 @@ Record for each mailbox:
 - [ ] Console confirms Public Mailboxes used `<= 3` and each has `<= 5` aliases (`N/3`, `M/5`).
 - [ ] Every Public Mailbox has at least one active authorized Use Member who can switch into it.
 - [ ] Authoritative mail DNS records and inbound/outbound delivery authentication verified via `tencent-exmail-dns`.
-- [ ] Optional programmatic SMTP tested via authenticated TLS login without logging credentials.
+- [ ] Optional SMTP/IMAP access (if needed) configured and verified directly by the user via their own secret manager, with no credentials shared with the agent.
 - [ ] Private `alias -> primary` ledger updated and permissions tightened (`0700`/`0600`).
 
 ## Output
