@@ -25,7 +25,7 @@ scope: project
 stage: implementation
 license: MIT
 metadata:
-  version: "1.1.1"
+  version: "1.1.2"
   author: ordokind
   language: en
   copyright: "Copyright (c) 2026 深圳市智序信息技术有限公司 / Shenzhen OrdoKind Information Technology Co., Ltd."
@@ -39,9 +39,9 @@ For detailed Chinese UI paths, worked allocation tables (`example.cn` / `example
 
 ## Scope & Companion Skills
 
-- **`tencent-exmail-free` (this skill)**: Prerequisites, free-tier quota verification, 3+15=18 address allocation, WeCom console setup, Use Member isolation, IMAP/SMTP client password planning, and private `alias -> primary` ledger.
-- **`tencent-exmail-dns`**: Authoritative mail DNS configuration and delivery authentication checks.
-- **`zoho-mail-free`**: Optional secondary overseas `.com` domain hosting (separate mail-routing zones, no conflict with `.cn`).
+- **This skill**: Prerequisites, free-tier quota verification, 3+15=18 address allocation, WeCom console setup, Use Member isolation, IMAP/SMTP client password planning, and private `alias -> primary` ledger.
+- **Mail DNS companion**: Authoritative mail DNS configuration and delivery authentication checks. That work lives in a separate public skill; do not treat it as a file inside this package.
+- **Overseas mailbox companion**: Optional secondary overseas `.com` domain hosting (separate mail-routing zones, no conflict with `.cn`). That work also lives in a separate public skill.
 
 ## 1. Verify Live Free-Tier Quotas First
 
@@ -62,7 +62,7 @@ If the live tenant console displays different limits, report the exact live quot
 Confirm each item before creating mailboxes or aliases:
 
 1. **Domain ownership & real-name status**: The custom domain (e.g., `example.cn`) is registered, verified, and controlled by the company.
-2. **Authoritative DNS access**: You can edit the live delegated DNS zone (not just the registrar page if NS points elsewhere). Hand off authoritative mail DNS records and authentication verification to `tencent-exmail-dns`.
+2. **Authoritative DNS access**: You can edit the live delegated DNS zone (not just the registrar page if NS points elsewhere). Hand off authoritative mail DNS records and authentication verification to the separate mail DNS skill.
 3. **WeCom organization & domain binding**: Organization created in WeCom Admin Console and domain added under `Collaboration -> Email -> Email domain`.
 4. **Renewal & balance hygiene**: Enable domain auto-renew **and** confirm sufficient registrar account balance before the expiration date.
 5. **ICP filing clarification**: A `.cn` domain still undergoing ICP filing does **not** block activating WeCom Mail or registering domestic platform accounts (such as WeChat Service Accounts, Official Accounts, or Mini Programs). ICP filing is only required later when hosting public websites or configuring JS-SDK/OAuth/business domains.
@@ -86,7 +86,7 @@ Create all 3 Public Mailboxes up front only when 3 distinct teams or roles stric
 ### Optional Dual-Domain Pairing (Zero Routing Conflict)
 
 - **Domestic `.cn` → WeCom Mail Free**: Fast domestic & WeChat verification delivery, push notifications inside WeCom, free client password for IMAP/SMTP/Exchange (`wecom.work`), up to `18` public addresses.
-- **Overseas `.com` → Zoho Mail Free**: Strong international deliverability and overseas SaaS sign-ups, up to 5 free users × bulk aliases via `zoho-mail-free`.
+- **Overseas `.com` → Zoho Mail Free**: Strong international deliverability and overseas SaaS sign-ups, up to 5 free users × bulk aliases via the separate Zoho Mail Free skill.
 
 Because each domain owns its own mail-routing records, both providers coexist cleanly without conflicts.
 
@@ -125,7 +125,7 @@ Record for each mailbox:
 
 - [ ] Console confirms Public Mailboxes used `<= 3` and each has `<= 5` aliases (`N/3`, `M/5`).
 - [ ] Every Public Mailbox has at least one active authorized Use Member who can switch into it.
-- [ ] Authoritative mail DNS records and inbound/outbound delivery authentication verified via `tencent-exmail-dns`.
+- [ ] Authoritative mail DNS records and inbound/outbound delivery authentication verified with the separate mail DNS skill.
 - [ ] Optional SMTP/IMAP access (if needed) configured and verified directly by the user via their own secret manager, with no credentials shared with the agent.
 - [ ] Private `alias -> primary` ledger updated and permissions tightened (`0700`/`0600`).
 
