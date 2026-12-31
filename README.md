@@ -122,6 +122,18 @@ npx skills add ordokind/skills --skill china-website-filing
 
 [china-website-filing/v1.0.0](skills/china-website-filing/SKILL.md) · [上线检查](skills/china-website-filing/references/launch-zh.md) · [公安备案](skills/china-website-filing/references/police-filing-zh.md) · [MIT](skills/china-website-filing/LICENSE)
 
+## Ningmengyun Bookkeeping · 柠檬云财税首次建账
+
+Set up first books in Ningmengyun finance: create an account set, post verified bank transactions, and check the trial balance and balance sheet. Unpaid capital stays out of opening balances. Unidentified receipts stay in payables until confirmed.
+
+在柠檬云财务软件中新建账套、按已核对流水录入凭证，并核对科目余额表和资产负债表。认缴未实缴不填期初；来源尚未确认的入账先挂往来。
+
+```bash
+npx skills add ordokind/skills --skill ningmengyun-bookkeeping
+```
+
+[ningmengyun-bookkeeping/v1.0.0](skills/ningmengyun-bookkeeping/SKILL.md) · [首次建账手册](skills/ningmengyun-bookkeeping/references/first-books-zh.md) · [中文说明](skills/ningmengyun-bookkeeping/README.zh-CN.md) · [MIT](skills/ningmengyun-bookkeeping/LICENSE)
+
 ## Skill Naming · 技能命名
 
 Name and review Agent Skills so people and agents can find them. Check official kebab-case rules, write a discoverable description, and keep a published identifier stable. Includes an offline checker.
