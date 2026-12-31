@@ -10,7 +10,7 @@ Use authorized Vault context when relevant, or prepare a reviewed handoff for a 
 
 在原来的 AI 里按需使用你授权的 Vault 摘要；未连接时可预览并复制交接卡。公开技能包不携带个人资料，连接器由用户独立授权。
 
-安装标识仍为 `ordokind-vault`。`ordokind-vault/v0.3.2` · [Skill](skills/ordokind-vault/SKILL.md) · [中文说明](skills/ordokind-vault/README.zh-CN.md) · [MIT](skills/ordokind-vault/LICENSE)
+安装标识为 `authorized-context-retrieval`。`authorized-context-retrieval/v0.3.3` · [Skill](skills/authorized-context-retrieval/SKILL.md) · [中文说明](skills/authorized-context-retrieval/README.zh-CN.md) · [MIT](skills/authorized-context-retrieval/LICENSE)
 
 ## Skill Size Audit · 技能体积检查
 
