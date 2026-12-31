@@ -1,13 +1,13 @@
 ---
 name: ordokind-vault
-description: "Retrieve authorized OrdoKind Vault context through read-only MCP, or prepare a reviewed Context Pack and mobile handoff. 个人数据、AI 记忆、手机跨 AI 交接、只读 MCP。"
+description: "Retrieve previously saved notes, decisions, or project context the user chose to share, through an authorized read-only OrdoKind connection, or prepare a reviewed Context Pack and mobile handoff when no connection exists. Use when the user asks to recall earlier requirements, continue work across AIs, or hand context to another assistant. Installing the skill does not grant access, and it does not read on-device height or shoe size. 个人知识库、跨 AI 交接、已授权上下文、只读 MCP。"
 license: MIT
 metadata:
-  version: "0.3.1"
+  version: "0.3.2"
   copyright: "Copyright (c) 2026 深圳市智序信息技术有限公司 / Shenzhen OrdoKind Information Technology Co., Ltd."
 ---
 
-# OrdoKind Vault — User-controlled context across AIs
+# Authorized context across AIs
 
 This skill helps an AI use relevant context the user supplied once and chose to share. Installing it does not transfer a Vault or grant access.
 
