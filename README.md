@@ -100,15 +100,15 @@ npx skills add ordokind/skills --skill operate-android
 
 ## Operate iPhone · 操作 iPhone / iPad
 
-Drive a paired iPhone or iPad through the local iphone-control MCP service. Check the host daemon and device readiness first, then inspect controls and verify each result. Unlocking, pairing and Developer Mode stay with the device owner.
+Install and start the local iPhone or iPad control service when it is missing, then report device count and lock state and operate a paired device. Covers macOS, Linux, experimental Windows 11, and a WSL check. Unlocking, pairing and Developer Mode stay with the device owner.
 
-先确认本机 iphone-control 服务和已配对设备，再读取界面并逐步核对。配对、解锁和开发者模式由机主完成。
+先安装并启动本机控制服务，再报告设备数和锁屏状态，然后操作已配对设备。覆盖 macOS、Linux、实验性 Windows 11 和 WSL 检查。配对、解锁和开发者模式由机主完成。
 
 ```bash
 npx skills add ordokind/skills --skill operate-iphone
 ```
 
-[operate-iphone/v1.0.0](skills/operate-iphone/SKILL.md) · [中文指南](skills/operate-iphone/README.zh-CN.md) · [MIT](skills/operate-iphone/LICENSE)
+[operate-iphone/v1.1.0](skills/operate-iphone/SKILL.md) · [中文指南](skills/operate-iphone/README.zh-CN.md) · [MIT](skills/operate-iphone/LICENSE)
 
 ## China Website Filing · 中国大陆网站备案
 
