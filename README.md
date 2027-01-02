@@ -122,17 +122,29 @@ npx skills add ordokind/skills --skill china-website-filing
 
 [china-website-filing/v1.0.0](skills/china-website-filing/SKILL.md) · [上线检查](skills/china-website-filing/references/launch-zh.md) · [公安备案](skills/china-website-filing/references/police-filing-zh.md) · [MIT](skills/china-website-filing/LICENSE)
 
-## Ningmengyun Bookkeeping · 柠檬云财税首次建账
+## Ningmengyun Bookkeeping · 柠檬云财税建账、结账与导出
 
-Set up first books in Ningmengyun finance: create an account set, post verified bank transactions, and check the trial balance and balance sheet. Unpaid capital stays out of opening balances. Unidentified receipts stay in payables until confirmed.
+Set up first books in Ningmengyun finance: create an account set, post verified bank transactions, check the trial balance and balance sheet, close the period, and export backups. Unpaid capital stays out of opening balances. Unidentified receipts stay in payables until confirmed.
 
-在柠檬云财务软件中新建账套、按已核对流水录入凭证，并核对科目余额表和资产负债表。认缴未实缴不填期初；来源尚未确认的入账先挂往来。
+在柠檬云财务软件中新建账套、按已核对流水录入凭证、核对账表，并在结账后导出备份。认缴未实缴不填期初；来源尚未确认的入账先挂往来。报税页纳税人识别号须先与电子税务局核对。
 
 ```bash
 npx skills add ordokind/skills --skill ningmengyun-bookkeeping
 ```
 
-[ningmengyun-bookkeeping/v1.0.0](skills/ningmengyun-bookkeeping/SKILL.md) · [首次建账手册](skills/ningmengyun-bookkeeping/references/first-books-zh.md) · [中文说明](skills/ningmengyun-bookkeeping/README.zh-CN.md) · [MIT](skills/ningmengyun-bookkeeping/LICENSE)
+[ningmengyun-bookkeeping/v1.1.0](skills/ningmengyun-bookkeeping/SKILL.md) · [建账手册](skills/ningmengyun-bookkeeping/references/first-books-zh.md) · [中文说明](skills/ningmengyun-bookkeeping/README.zh-CN.md) · [MIT](skills/ningmengyun-bookkeeping/LICENSE)
+
+## Company Books Backup · 公司账本与报税同步备份
+
+Back up company books and tax filings into one private yearly archive with Markdown ledgers, source files, receipts, a sync note, and an index.
+
+把已核对的账套导出件、Markdown 账目和报税回执放进同一个私有年度目录，并写好索引和同步说明。
+
+```bash
+npx skills add ordokind/skills --skill company-books-backup
+```
+
+[company-books-backup/v1.0.0](skills/company-books-backup/SKILL.md) · [备份手册](skills/company-books-backup/references/archive-zh.md) · [中文说明](skills/company-books-backup/README.zh-CN.md) · [MIT](skills/company-books-backup/LICENSE)
 
 ## Skill Naming · 技能命名
 
